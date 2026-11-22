@@ -173,6 +173,8 @@ def detail(user_id, ticket_id):
         ticket["history"] = cur.fetchall()
         execute(cur, "SELECT so_sao AS stars,nhan_xet AS comment,ngay_tao AS created_at FROM {danh_gia} WHERE phieu_ma=%s AND khach_hang_ma=%s", (ticket_id,user_id))
         ticket["rating"] = cur.fetchone()
+        execute(cur, REVIEW_BASE + " SELECT id FROM eligible WHERE id=%s", (user_id, str(ticket_id)))
+        ticket['can_rate'] = cur.fetchone() is not None
         return ticket
 
 
@@ -299,14 +301,62 @@ def close_ticket(user_id, ticket_id, body):
 def rate_ticket(user_id, ticket_id, body):
     try:
         with customer_cursor(user_id) as cur:
-            ticket = locked_ticket(cur,user_id,ticket_id)
-            if ticket["ma"] != "DA_DONG":
+            locked_ticket(cur,user_id,ticket_id)
+            execute(cur, REVIEW_BASE + " SELECT id FROM eligible WHERE id=%s", (user_id, str(ticket_id)))
+            if cur.fetchone() is None:
                 raise HTTPException(409, "Bạn chỉ có thể đánh giá sau khi đã xác nhận đóng phiếu.")
             execute(cur,"""INSERT INTO {danh_gia} (phieu_ma,khach_hang_ma,so_sao,nhan_xet) VALUES (%s,%s,%s,%s)
                 RETURNING so_sao AS stars,nhan_xet AS comment,ngay_tao AS created_at""", (ticket_id,user_id,body.stars,body.comment))
             return cur.fetchone()
     except UniqueViolation as exc:
         raise HTTPException(409, "Phiếu này đã được đánh giá. Không thể gửi đánh giá lần hai.") from exc
+
+
+# A customer close must follow resolution; rejected/cancelled requests are not reviews.
+# Reuse this predicate for both the list and the existing rating mutation.
+REVIEW_BASE = """WITH eligible AS (
+ SELECT p.phieu_ma::text AS id,p.tieu_de AS title,l.ten AS type_name,
+ COALESCE(agent.ho_ten,current_agent.ho_ten) AS employee,
+ CASE WHEN agent.ho_ten IS NOT NULL THEN 'history' ELSE 'current' END AS employee_source,
+ closed.thoi_diem AS completed_at,d.so_sao AS stars,d.nhan_xet AS comment,d.ngay_tao AS rated_at
+ FROM {phieu_ho_tro} p JOIN {trang_thai} t ON t.tt_ma=p.tt_ma
+ JOIN LATERAL (SELECT h.* FROM {lich_su_trang_thai} h WHERE h.phieu_ma=p.phieu_ma
+   AND h.tt_moi_ma=p.tt_ma ORDER BY h.thoi_diem DESC,h.ls_ma DESC LIMIT 1) closed ON true
+ JOIN {trang_thai} previous ON previous.tt_ma=closed.tt_cu_ma
+ LEFT JOIN {loai_ho_tro} l ON l.ht_ma=p.ht_ma
+ LEFT JOIN {danh_gia} d ON d.phieu_ma=p.phieu_ma AND d.khach_hang_ma=p.khach_hang_ma
+ LEFT JOIN LATERAL (SELECT h.thoi_diem FROM {lich_su_trang_thai} h
+   JOIN {trang_thai} s ON s.tt_ma=h.tt_moi_ma WHERE h.phieu_ma=p.phieu_ma
+   AND s.ma='DA_GIAI_QUYET' AND h.thoi_diem<=closed.thoi_diem
+   ORDER BY h.thoi_diem DESC,h.ls_ma DESC LIMIT 1) resolved ON true
+ LEFT JOIN LATERAL (SELECT n.ho_ten FROM {lich_su_phan_cong} a JOIN {nguoi_dung} n ON n.nd_ma=a.nhan_vien_ma
+   WHERE a.phieu_ma=p.phieu_ma AND a.bat_dau<=resolved.thoi_diem
+   AND (a.ket_thuc IS NULL OR a.ket_thuc>=resolved.thoi_diem)
+   ORDER BY a.bat_dau DESC,a.pc_ma DESC LIMIT 1) agent ON true
+ LEFT JOIN {nguoi_dung} current_agent ON current_agent.nd_ma=p.nhan_vien_phu_trach_ma
+ WHERE p.khach_hang_ma=%s AND t.ma='DA_DONG' AND previous.ma='DA_GIAI_QUYET'
+ AND closed.nguoi_thay_doi_ma=p.khach_hang_ma
+ AND COALESCE(to_jsonb(p)->>'ket_thuc_loai','') NOT IN ('TU_CHOI_YEU_CAU','KHACH_HANG_HUY')
+) """
+
+
+def list_reviews(user_id, search='', review_status=None, stars=None, page=1, page_size=5):
+    with customer_cursor(user_id) as cur:
+        # One SQL statement gives counts and rows the same PostgreSQL snapshot.
+        execute(cur, REVIEW_BASE + """, filtered AS (
+          SELECT * FROM eligible WHERE (%s='' OR title ILIKE %s OR ('#HT-'||id) ILIKE %s OR id=%s)
+          AND (%s::text IS NULL OR (%s='reviewed')=(stars IS NOT NULL))
+          AND (%s::int IS NULL OR stars=%s)
+        ), paged AS (SELECT * FROM filtered ORDER BY (stars IS NOT NULL),
+          CASE WHEN stars IS NULL THEN completed_at ELSE rated_at END DESC,id::bigint DESC LIMIT %s OFFSET %s)
+        SELECT (SELECT count(*) FROM filtered) AS total,
+          (SELECT count(*) FROM eligible) AS completed,
+          (SELECT count(*) FROM eligible WHERE stars IS NULL) AS pending,
+          (SELECT count(*) FROM eligible WHERE stars IS NOT NULL) AS reviewed,
+          COALESCE((SELECT jsonb_agg(to_jsonb(paged) ORDER BY (stars IS NOT NULL),
+             CASE WHEN stars IS NULL THEN completed_at ELSE rated_at END DESC,id::bigint DESC) FROM paged),'[]'::jsonb) AS items
+        """, (user_id,search,f'%{search}%',f'%{search}%',search,review_status,review_status,stars,stars,page_size,(page-1)*page_size))
+        return dict(cur.fetchone(),page=page,page_size=page_size)
 
 
 def profile(user_id):

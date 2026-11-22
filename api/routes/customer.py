@@ -12,6 +12,8 @@ from schemas.customer import (AttachmentResponse, CatalogItem, TicketCancel, Clo
                               ProfileResponse, ProfileUpdate, RatingCreate, RatingResponse, TicketCreate, TicketDetail, TicketPage, TicketResponse)
 from core.uploads import allowed_extensions, upload_limit
 from schemas.customer import UploadPolicy
+from schemas.customer import ReviewPage
+from typing import Literal
 from services import customer_service as service
 
 router = APIRouter(prefix="/api/v1/customer", tags=["Khách hàng"])
@@ -61,6 +63,15 @@ def tickets(search: str = Query(default="", max_length=200), type_id: int | None
 @router.get("/tickets/{ticket_id}", response_model=TicketDetail)
 def ticket_detail(ticket_id: int = Path(gt=0, le=9223372036854775807), user: UserResponse = Depends(customer)):
     return service.detail(user.id, ticket_id)
+
+
+@router.get('/reviews', response_model=ReviewPage)
+def reviews(search: str = Query('', max_length=200),
+            review_status: Literal['pending', 'reviewed'] | None = None,
+            stars: int | None = Query(None, ge=1, le=5),
+            page: int = Query(1, ge=1, le=100000), page_size: int = Query(5, ge=1, le=50),
+            user: UserResponse = Depends(customer)):
+    return service.list_reviews(user.id, search.strip(), review_status, stars, page, page_size)
 
 
 @router.patch("/tickets/{ticket_id}", response_model=TicketResponse, dependencies=[Depends(mutation_guard)])

@@ -5,7 +5,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { customerApi, formatDate, type Ticket } from './api';
 import { RequestSummary, usesRequestSummary } from './RequestSummary';
 import { Completion } from './Completion';
-export type DetailData=Ticket&{messages:{id:string;content:string;sender:string;from_customer:boolean;created_at:string}[];messages_truncated:boolean;attachments:{id:string;name:string;mime_type:string;size:number;created_at:string}[];history:{previous:string|null;current:string;created_at:string}[];rating:{stars:number;comment:string|null;created_at:string}|null};
+export type DetailData=Ticket&{can_rate?:boolean;messages:{id:string;content:string;sender:string;from_customer:boolean;created_at:string}[];messages_truncated:boolean;attachments:{id:string;name:string;mime_type:string;size:number;created_at:string}[];history:{previous:string|null;current:string;created_at:string}[];rating:{stars:number;comment:string|null;created_at:string}|null};
 export function TicketDetail(){
  const {id}=useParams();const navigate=useNavigate();const [data,setData]=useState<DetailData|null>(null);const [error,setError]=useState('');
  async function load(){setError('');try{setData(await customerApi<DetailData>(`/tickets/${id}`));}catch(e){setError((e as Error).message);}}

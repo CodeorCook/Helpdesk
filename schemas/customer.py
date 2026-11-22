@@ -104,7 +104,30 @@ class RatingResponse(BaseModel):
     created_at: datetime
 
 
+class ReviewItem(BaseModel):
+    id: str
+    title: str
+    type_name: str | None
+    employee: str | None
+    employee_source: Literal['history', 'current']
+    completed_at: datetime
+    stars: int | None
+    comment: str | None
+    rated_at: datetime | None
+
+
+class ReviewPage(BaseModel):
+    items: list[ReviewItem]
+    total: int
+    completed: int
+    pending: int
+    reviewed: int
+    page: int
+    page_size: int
+
+
 class TicketDetail(TicketResponse):
+    can_rate: bool = False
     messages: list[MessageResponse]
     messages_truncated: bool
     attachments: list[AttachmentResponse]
