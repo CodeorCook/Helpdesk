@@ -23,19 +23,6 @@ Script khởi động cố định thư mục/module Helpdesk, kiểm tra hai ro
 Terminal thứ hai:
 
 ```powershell
-cd frontend
-npm ci
 npm run dev
 ```
 
-Frontend: `http://localhost:5173`. Dùng đúng hostname localhost; nếu đổi hostname/port, sửa `FRONTEND_ORIGINS` và cấu hình Vite tương ứng. Dev server proxy `/api` tới `http://127.0.0.1:8000` để cookie cùng origin với giao diện.
-
-```powershell
-npm run build
-```
-
-## Quên và đổi mật khẩu
-
-Đã có code cho `/forgot-password`, `/reset-password` và Đổi mật khẩu trong popup tài khoản của ba vai trò. Cần người vận hành duyệt/áp dụng migration 008 và cấu hình origin `EMAIL_FRONTEND_URL` hợp lệ trước khi dùng; ứng dụng không tự chạy migration. Không reset tài khoản hiện hữu khi triển khai.
-
-Xem [hướng dẫn mật khẩu, migration và bảo mật](docs/PASSWORD_RECOVERY.md) và [kết quả kiểm thử tập trung](docs/PASSWORD_RECOVERY_TEST_RESULTS.md). Giữ nguyên SMTP/MAIL hiện có; email bảo mật dùng worker/outbox, không gửi mật khẩu qua email. Mọi phiên cũ bị vô hiệu hóa khi đổi/reset mật khẩu thành công.
