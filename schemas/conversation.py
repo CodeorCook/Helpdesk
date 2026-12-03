@@ -8,6 +8,18 @@ class ReadCustomerMessages(StrictInput):
     message_ids: list[Annotated[int, Field(gt=0, le=9223372036854775807)]] = Field(min_length=1, max_length=100)
 
 
+class InternalUnreadItem(BaseModel):
+    ticket_id: str
+    count: int
+
+
+class InternalUnread(BaseModel):
+    available: bool
+    total: int | None
+    items: list[InternalUnreadItem]
+    message: str | None = None
+
+
 class ChatMessage(BaseModel):
     id: str
     sender_id: str

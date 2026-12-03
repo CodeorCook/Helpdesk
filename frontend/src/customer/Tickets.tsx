@@ -32,7 +32,7 @@ export function TicketTable({ items, onRequest }: {
       }}>{ticket.title}</Link><small>#HT-{ticket.id}</small></td>
       <td data-label="Loại hỗ trợ">{ticket.type_name || 'Chưa phân loại'}</td>
       <td data-label="Trạng thái"><TicketStatus ticket={ticket}/>
-        {ticket.end_reason && <small className="customer-ticket-reason" title={ticket.end_reason}>Lý do: {ticket.end_reason}</small>}
+        {ticket.end_reason && <small className="customer-ticket-reason" title={ticket.end_reason}>{ticket.termination_kind==='TU_CHOI_YEU_CAU'?'Lý do từ chối':ticket.status==='DA_HUY'?'Lý do hủy':'Lý do đóng'}: {ticket.end_reason}</small>}
       </td>
       <td data-label="Cập nhật">{formatDate(ticket.updated_at)}</td>
     </tr>)}</tbody>

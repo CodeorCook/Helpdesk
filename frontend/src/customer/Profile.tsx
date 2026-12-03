@@ -4,6 +4,7 @@ import { validPhone } from '../validation';
 import { useAuth } from '../auth';
 import { Button, Input } from '../components';
 import { customerApi } from './api';
+import { ChangePasswordDialog, PasswordButton } from '../passwords';
 
 type ProfileData = { name: string; email: string; phone: string | null; gender: string | null };
 
@@ -15,6 +16,7 @@ export function Profile({ onClose }: { onClose: () => void }) {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [busy, setBusy] = useState(false);
+  const [passwordOpen, setPasswordOpen] = useState(false);
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current!;
@@ -63,7 +65,7 @@ export function Profile({ onClose }: { onClose: () => void }) {
   }
 
   function close() {
-    if (!sending.current) onClose();
+    if (!sending.current && !passwordOpen) onClose();
   }
 
   return <dialog ref={dialogRef} className="customer-profile-dialog" aria-labelledby="customer-profile-title" onCancel={event => {
@@ -93,13 +95,15 @@ export function Profile({ onClose }: { onClose: () => void }) {
                 <option value={data.gender} disabled>{data.gender} (giá trị hiện có; chọn lại để cập nhật)</option>}
             </select>
           </label>
-          <small>Đổi email và mật khẩu chưa hỗ trợ; các thay đổi này cần quy trình xác minh riêng.</small>
+        <small>Đổi email chưa hỗ trợ; thay đổi này cần quy trình xác minh riêng.</small>
         </fieldset>
         <div className="actions customer-profile-actions">
+          <PasswordButton disabled={busy} onClick={()=>setPasswordOpen(true)}/>
           <Button type="button" className="secondary" disabled={busy} onClick={close}>Hủy</Button>
           <Button type="submit" disabled={busy}>{busy ? 'Đang lưu…' : 'Lưu thay đổi'}</Button>
         </div>
       </form>}
+      {passwordOpen&&<ChangePasswordDialog close={()=>setPasswordOpen(false)}/>}
       {!data && <Button type="button" className="secondary" onClick={close}>Hủy</Button>}
     </div>
   </dialog>;

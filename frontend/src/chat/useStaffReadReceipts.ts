@@ -1,3 +1,4 @@
+import { refreshUnread } from './UnreadMessages';
 import { useEffect, useRef, type RefObject } from 'react';
 import { api, ApiError } from '../api';
 
@@ -6,13 +7,16 @@ export function useStaffReadReceipts(
   viewport: RefObject<HTMLDivElement | null>,
   visibleMessages: readonly string[],
   enabled: boolean,
+  role: 'staff'|'manager'='staff',
+  internal=false,
 ) {
-  const receipts = useRef({ ticketId, sent: new Set<string>(), inFlight: new Set<string>() });
+  const receiptKey=`${role}:${ticketId}:${internal}`;
+  const receipts = useRef({ ticketId:receiptKey, sent: new Set<string>(), inFlight: new Set<string>() });
   useEffect(() => {
     const root = viewport.current;
     if (!enabled || !root || !visibleMessages.length) return;
-    if (receipts.current.ticketId !== ticketId) {
-      receipts.current = { ticketId, sent: new Set(), inFlight: new Set() };
+    if (receipts.current.ticketId !== receiptKey) {
+      receipts.current = { ticketId:receiptKey, sent: new Set(), inFlight: new Set() };
     }
     const { sent, inFlight } = receipts.current;
     const eligible = new Set(visibleMessages);
@@ -34,12 +38,13 @@ export function useStaffReadReceipts(
       ids.forEach(id => { pending.delete(id); inFlight.add(id); });
       let retry = 300;
       try {
-        await api(`/staff/tickets/${ticketId}/conversation/read`, {
+        await api(`/${role}/tickets/${ticketId}/conversation/${internal?'internal-read':'read'}`, {
           method: 'POST', body: JSON.stringify({ message_ids: ids }),
         });
         ids.forEach(id => sent.add(id));
+        refreshUnread();
       } catch (error) {
-        if (error instanceof ApiError && [401, 403, 404, 409, 422].includes(error.status)) {
+        if (error instanceof ApiError && [401, 403, 404, 409, 422, 503].includes(error.status)) {
           stopped = true;
         } else {
           ids.forEach(id => pending.add(id));
@@ -55,10 +60,10 @@ export function useStaffReadReceipts(
       if (document.visibilityState !== 'visible') return;
       for (const entry of entries) {
         const id = (entry.target as HTMLElement).dataset.messageId;
-        if (entry.isIntersecting && id && eligible.has(id) && !sent.has(id)) pending.add(id);
+        if (entry.isIntersecting && entry.intersectionRect.height>0 && id && eligible.has(id) && !sent.has(id)) pending.add(id);
       }
       if (pending.size) schedule();
-    });
+    }, {root, threshold:0});
 
     function observe() {
       observer.disconnect();
@@ -79,5 +84,5 @@ export function useStaffReadReceipts(
       document.removeEventListener('visibilitychange', observe);
       window.removeEventListener('online', observe);
     };
-  }, [ticketId, viewport, visibleMessages, enabled]);
+  }, [ticketId, viewport, visibleMessages, enabled, role, internal, receiptKey]);
 }

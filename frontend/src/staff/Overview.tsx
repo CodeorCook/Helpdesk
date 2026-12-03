@@ -15,8 +15,8 @@ const RANGES: [RangeKey, string][] = [['today', 'Hôm nay'], ['7d', '7 ngày qua
 const STATUSES: { code: string; label: string; note: string; tone: string }[] = [
   { code: 'DANG_XU_LY', label: 'Đang xử lý', note: 'Đang làm việc với khách', tone: 'dang_xu_ly' },
   { code: 'TAM_DUNG', label: 'Tạm dừng', note: 'Chờ khách bổ sung thông tin', tone: 'tam_dung' },
-  { code: 'DA_GIAI_QUYET', label: 'Đã giải quyết', note: 'Chờ khách xác nhận đóng', tone: 'da_giai_quyet' },
-  { code: 'DA_DONG', label: 'Đã đóng', note: 'Khách đã xác nhận', tone: 'da_dong' },
+  { code: 'DA_GIAI_QUYET', label: 'Đã giải quyết', note: 'Phiếu cũ chờ nhân viên hoàn tất', tone: 'da_giai_quyet' },
+  { code: 'DA_DONG', label: 'Đã đóng', note: 'Đã kết thúc xử lý', tone: 'da_dong' },
   { code: 'DA_HUY', label: 'Đã hủy', note: 'Không tiếp nhận hoặc hủy', tone: 'da_huy' },
 ];
 const ACTIVE = ['DANG_XU_LY', 'TAM_DUNG'];

@@ -43,7 +43,7 @@ export function CustomerReviews() {
     {notice && <p role="status" className="success-box customer-review-notice"><CheckCircle2 size={20}/>{notice}</p>}
     <div className="customer-review-stats">{[['Phiếu đã hoàn tất',data?.completed],['Chưa đánh giá',data?.pending],['Đã đánh giá',data?.reviewed]].map(([label,count],i)=><section className={`panel customer-review-stat stat-${i}`} key={label}><span>{label}</span><strong>{count ?? '—'}</strong></section>)}</div>
     <form className="panel customer-review-filters" key={params.toString()} onSubmit={filter}>
-      <label className="field">Mã hoặc tiêu đề phiếu<input name="search" maxLength={200} defaultValue={params.get('search')||''} placeholder="#HT- hoặc tiêu đề…"/></label>
+      <label className="field">Tiêu đề phiếu<input name="search" maxLength={200} defaultValue={params.get('search')||''} placeholder="Nhập tiêu đề phiếu cần tìm..."/></label>
       <label className="field">Trạng thái đánh giá<select name="review_status" defaultValue={params.get('review_status')||''}><option value="">Tất cả</option><option value="pending">Chưa đánh giá</option><option value="reviewed">Đã đánh giá</option></select></label>
       <label className="field">Số sao<select name="stars" defaultValue={params.get('stars')||''}><option value="">Tất cả</option>{[1,2,3,4,5].map(n=><option key={n} value={n}>{n} sao</option>)}</select></label>
       <div className="actions"><Button type="submit">Lọc dữ liệu</Button><Button type="button" className="secondary" onClick={()=>setParams({page:'1'})}>Xóa lọc</Button></div>

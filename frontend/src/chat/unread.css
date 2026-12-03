@@ -1,0 +1,4 @@
+.message-unread-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 7px;margin:4px 0;border-radius:12px;background:var(--danger-bg);color:var(--danger-ink);font-size:11px;font-weight:650;line-height:1.4;max-width:100%;vertical-align:middle}
+.message-unread-unavailable{display:block;color:var(--muted);font-size:10px;line-height:1.4}
+.sidebar :is(.sidebar-link,.sidebar-active){flex-wrap:wrap;gap:6px}
+.chat-tabs .message-unread-badge{margin-left:4px}

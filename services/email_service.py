@@ -189,9 +189,12 @@ async def lifespan(app):
     stop = asyncio.Event()
 
     async def dispatch():
+        from services.password_service import deliver_next as deliver_security
         while not stop.is_set():
             try:
-                if await asyncio.to_thread(deliver_next, settings):
+                delivered = await asyncio.to_thread(deliver_next, settings)
+                delivered_security = await asyncio.to_thread(deliver_security, settings)
+                if delivered or delivered_security:
                     continue
             except Exception as exc:
                 log.error('email_worker_failure category=%s', type(exc).__name__)

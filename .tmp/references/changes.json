@@ -1,0 +1,172 @@
+{
+  "source_sha256": "4eca5f0901d958f2f9dee283d7dd9c5d4330cde43dbde5e9397359bf7e47ea6a",
+  "output": "nhom09_baocao_temp_cited.docx",
+  "sources": [
+    [
+      "PwC",
+      "The loyalty illusion: Why companies think they’re winning when customers are walking away",
+      "2025-09-29",
+      "https://www.pwc.com/us/en/services/consulting/commercial-excellence/library/2025-customer-experience-survey.html"
+    ],
+    [
+      "Salesforce Research",
+      "State of Service, Seventh Edition",
+      "2025",
+      "https://www.salesforce.com/en-ca/wp-content/uploads/sites/8/documents/PDF/salesforce-state-of-service-7th-edition-2025-ca.pdf"
+    ],
+    [
+      "Odoo S.A.",
+      "Helpdesk — Odoo 19.0 documentation",
+      null,
+      "https://www.odoo.com/documentation/19.0/applications/services/helpdesk.html"
+    ],
+    [
+      "Phan Tấn Tài và cộng sự",
+      "Giáo trình phân tích thiết kế hệ thống thông tin",
+      "2010",
+      "https://www.emiclib.com/Item/ItemDetail/1926101"
+    ],
+    [
+      "Odoo S.A.",
+      "Service level agreements (SLA) — Odoo 19.0 documentation",
+      null,
+      "https://www.odoo.com/documentation/19.0/applications/services/helpdesk/overview/sla.html"
+    ],
+    [
+      "Odoo S.A.",
+      "Receiving tickets — Odoo 19.0 documentation",
+      null,
+      "https://www.odoo.com/documentation/19.0/applications/services/helpdesk/overview/receiving_tickets.html"
+    ],
+    [
+      "Odoo S.A.",
+      "Customer ratings — Odoo 19.0 documentation",
+      null,
+      "https://www.odoo.com/documentation/19.0/applications/services/helpdesk/overview/ratings.html"
+    ],
+    [
+      "Odoo S.A.",
+      "Reporting — Odoo 19.0 documentation",
+      null,
+      "https://www.odoo.com/documentation/19.0/applications/services/helpdesk/overview/reports.html"
+    ]
+  ],
+  "changes": [
+    {
+      "original_paragraph": 222,
+      "reason": "1.1: hai câu dẫn chứng, giữ phạm vi khảo sát Hoa Kỳ/quốc tế",
+      "before": "Cùng với quá trình chuyển đổi số, chất lượng chăm sóc khách hàng không còn chỉ nằm ở sản phẩm mà còn ở cách doanh nghiệp tiếp nhận, phản hồi và giải quyết các yêu cầu bán hàng. Với doanh nghiệp kinh doanh nội thất, khách hàng có thể cần tư vấn chọn sản phẩm, kiểm tra đơn hàng, hỗ trợ giao hàng và lắp đặt, bảo hành, bảo trì hoặc phản ánh về chất lượng hàng hóa. Những yêu cầu này thường thuộc về các bộ phận khác nhau và cần được theo dõi liên tục từ lúc tiếp nhận đến khi xử lý xong.",
+      "after": "Cùng với quá trình chuyển đổi số, chất lượng chăm sóc khách hàng không còn chỉ nằm ở sản phẩm mà còn ở cách doanh nghiệp tiếp nhận, phản hồi và giải quyết các yêu cầu bán hàng. Khảo sát năm 2025 của PwC với người tiêu dùng tại Hoa Kỳ ghi nhận 52% đã ngừng sử dụng hoặc mua hàng từ một thương hiệu do trải nghiệm không tốt với sản phẩm/dịch vụ, trong khi 29% nêu nguyên nhân là trải nghiệm khách hàng kém [1]. Báo cáo State of Service, ấn bản thứ bảy của Salesforce, dựa trên khảo sát 6.500 chuyên gia dịch vụ tại 40 quốc gia, cũng ghi nhận áp lực từ kỳ vọng khách hàng và khối lượng yêu cầu gia tăng, cùng thời gian dành cho công việc hành chính [2]. Với doanh nghiệp kinh doanh nội thất, khách hàng có thể cần tư vấn chọn sản phẩm, kiểm tra đơn hàng, hỗ trợ giao hàng và lắp đặt, bảo hành, bảo trì hoặc phản ánh về chất lượng hàng hóa. Những yêu cầu này thường thuộc về các bộ phận khác nhau và cần được theo dõi liên tục từ lúc tiếp nhận đến khi xử lý xong."
+    },
+    {
+      "original_paragraph": 223,
+      "reason": "1.1: mô hình quản lý phiếu tập trung, không coi là khảo sát doanh nghiệp nội thất thực tế",
+      "before": "Khi việc hỗ trợ diễn ra qua nhiều kênh rời rạc như điện thoại, tin nhắn cá nhân hay sổ ghi chép thủ công, doanh nghiệp rất khó biết yêu cầu nào chưa được xử lý, ai đang phụ trách và khi nào phải phản hồi khách. Lịch sử trao đổi không được tập trung cũng khiến nhân viên và quản lý khó phối hợp, đồng thời khó truy tìm nguyên nhân chậm trễ hay đánh giá chất lượng dịch vụ. Do đó, một hệ thống quản lý tập trung là giải pháp phù hợp để thống nhất quy trình và làm cho hoạt động hỗ trợ minh bạch hơn.",
+      "after": "Khi việc hỗ trợ diễn ra qua nhiều kênh rời rạc như điện thoại, tin nhắn cá nhân hay sổ ghi chép thủ công, doanh nghiệp rất khó biết yêu cầu nào chưa được xử lý, ai đang phụ trách và khi nào phải phản hồi khách. Lịch sử trao đổi không được tập trung cũng khiến nhân viên và quản lý khó phối hợp, đồng thời khó truy tìm nguyên nhân chậm trễ hay đánh giá chất lượng dịch vụ. Do đó, một hệ thống quản lý tập trung là giải pháp phù hợp để thống nhất quy trình và làm cho hoạt động hỗ trợ minh bạch hơn. [3]"
+    },
+    {
+      "original_paragraph": 254,
+      "reason": "1.3.2: thêm câu giới thiệu phạm vi giáo trình theo tóm tắt thư mục",
+      "before": null,
+      "after": "Về cơ sở lý thuyết, Giáo trình phân tích thiết kế hệ thống thông tin của Phan Tấn Tài và cộng sự đề cập đến phân tích hệ thống, mô hình dữ liệu mức quan niệm, thiết kế cơ sở dữ liệu, giao diện và hộp thoại [4]."
+    },
+    {
+      "original_paragraph": 256,
+      "reason": "1.3.2: nguồn khảo sát Odoo",
+      "before": "•  Khảo sát, tham khảo giải pháp: Tìm hiểu cách tổ chức quy trình Helpdesk ở các hệ thống có sẵn, trong đó có Odoo Helpdesk, rồi chọn những chức năng phù hợp với phạm vi đồ án và bối cảnh doanh nghiệp nội thất mô phỏng.",
+      "after": "•  Khảo sát, tham khảo giải pháp: Tìm hiểu cách tổ chức quy trình Helpdesk ở các hệ thống có sẵn, trong đó có Odoo Helpdesk, rồi chọn những chức năng phù hợp với phạm vi đồ án và bối cảnh doanh nghiệp nội thất mô phỏng. [3]"
+    },
+    {
+      "original_paragraph": 284,
+      "reason": "2.1: giới thiệu Helpdesk",
+      "before": "Hệ thống hỗ trợ khách hàng (Helpdesk) trên Odoo là một trung tâm vận hành tập trung, giúp doanh nghiệp tự động hóa và tối ưu hóa toàn bộ quy trình giải quyết sự cố của khách hàng.",
+      "after": "Hệ thống hỗ trợ khách hàng (Helpdesk) trên Odoo là một trung tâm vận hành tập trung, giúp doanh nghiệp tự động hóa và tối ưu hóa toàn bộ quy trình giải quyết sự cố của khách hàng. [3]"
+    },
+    {
+      "original_paragraph": 293,
+      "reason": "2.2: tiếp nhận tập trung",
+      "before": "Quản lý và tiếp nhận yêu cầu: Thu thập các yêu cầu hỗ trợ từ khách hàng qua nhiều kênh như email, điện thoại, website hoặc cổng thông tin, sau đó tập trung tất cả phiếu hỗ trợ về một nơi.",
+      "after": "Quản lý và tiếp nhận yêu cầu: Thu thập các yêu cầu hỗ trợ từ khách hàng qua nhiều kênh như email, điện thoại, website hoặc cổng thông tin, sau đó tập trung tất cả phiếu hỗ trợ về một nơi. [6]"
+    },
+    {
+      "original_paragraph": 294,
+      "reason": "2.2: nhóm, phân công và ưu tiên",
+      "before": "Phân loại và ưu tiên công việc: Phân loại yêu cầu theo mức độ quan trọng/khẩn cấp và tự động gán công việc cho nhân viên hoặc nhóm hỗ trợ phù hợp.",
+      "after": "Phân loại và ưu tiên công việc: Phân loại yêu cầu theo mức độ quan trọng/khẩn cấp và tự động gán công việc cho nhân viên hoặc nhóm hỗ trợ phù hợp. [3]"
+    },
+    {
+      "original_paragraph": 295,
+      "reason": "2.2: SLA",
+      "before": "Theo dõi tiến độ và hiệu suất: Theo dõi thời gian phản hồi và xử lý phiếu, đồng thời thiết lập và quản lý các cam kết chất lượng dịch vụ (SLA).",
+      "after": "Theo dõi tiến độ và hiệu suất: Theo dõi thời gian phản hồi và xử lý phiếu, đồng thời thiết lập và quản lý các cam kết chất lượng dịch vụ (SLA). [5]"
+    },
+    {
+      "original_paragraph": 296,
+      "reason": "2.2: đánh giá mức hài lòng sau hoàn tất",
+      "before": "Tương tác với khách hàng: Gửi phản hồi tự động, cung cấp cổng thông tin để khách hàng theo dõi trạng thái xử lý và đo lường mức độ hài lòng sau khi hoàn thành.",
+      "after": "Tương tác với khách hàng: Gửi phản hồi tự động, cung cấp cổng thông tin để khách hàng theo dõi trạng thái xử lý và đo lường mức độ hài lòng sau khi hoàn thành. [7]"
+    },
+    {
+      "original_paragraph": 298,
+      "reason": "2.2: báo cáo",
+      "before": "Báo cáo và phân tích: Tự động tổng hợp số liệu về số lượng yêu cầu, hiệu suất làm việc của nhóm và tỷ lệ xử lý thành công để cải thiện quy trình dịch vụ.",
+      "after": "Báo cáo và phân tích: Tự động tổng hợp số liệu về số lượng yêu cầu, hiệu suất làm việc của nhóm và tỷ lệ xử lý thành công để cải thiện quy trình dịch vụ. [8]"
+    },
+    {
+      "original_paragraph": 311,
+      "reason": "2.4: đánh giá hỗ trợ",
+      "before": "Đánh giá kết quả hỗ trợ.",
+      "after": "Đánh giá kết quả hỗ trợ. [7]"
+    },
+    {
+      "original_paragraph": 326,
+      "reason": "2.4: cấu hình SLA",
+      "before": "Cấu hình SLA.",
+      "after": "Cấu hình SLA. [5]"
+    },
+    {
+      "original_paragraph": 328,
+      "reason": "2.4: báo cáo",
+      "before": "Xem thống kê và báo cáo.",
+      "after": "Xem thống kê và báo cáo. [8]"
+    },
+    {
+      "original_paragraph": 342,
+      "reason": "2.5.3: giám sát, báo cáo và hài lòng",
+      "before": "Giám sát & Báo cáo: Quản trị viên tiến hành Theo dõi hoạt động hỗ trợ theo thời gian thực để phát hiện các ticket bị nghẽn, đồng thời Xem thống kê và báo cáo về số lượng ticket, tỷ lệ hoàn thành và mức độ hài lòng của khách hàng để tối ưu hiệu suất làm việc.",
+      "after": "Giám sát & Báo cáo: Quản trị viên tiến hành Theo dõi hoạt động hỗ trợ theo thời gian thực để phát hiện các ticket bị nghẽn, đồng thời Xem thống kê và báo cáo về số lượng ticket, tỷ lệ hoàn thành và mức độ hài lòng của khách hàng để tối ưu hiệu suất làm việc. [8]"
+    },
+    {
+      "original_paragraph": 286,
+      "reason": "2.1: trích tại phần theo dõi tiến độ, không dùng nguồn để bảo chứng không bao giờ vi phạm SLA",
+      "before": "Quản lý luồng công việc: Trực quan hóa toàn bộ yêu cầu qua giao diện Kanban. Người quản lý có thể nắm bắt ngay khối lượng công việc của từng nhân sự, theo dõi tiến độ và đảm bảo mọi yêu cầu không vi phạm các quy tắc cam kết chất lượng dịch vụ (SLA).",
+      "after": "Quản lý luồng công việc: Trực quan hóa toàn bộ yêu cầu qua giao diện Kanban. Người quản lý có thể nắm bắt ngay khối lượng công việc của từng nhân sự, theo dõi tiến độ [5] và đảm bảo mọi yêu cầu không vi phạm các quy tắc cam kết chất lượng dịch vụ (SLA)."
+    },
+    {
+      "original_paragraph": 287,
+      "reason": "2.1: chỉ trích câu mô tả các kênh, không bảo chứng kết luận tuyệt đối không bỏ sót",
+      "before": "Tiếp nhận đa kênh: Đồng bộ luồng thông tin từ Email, Form Website, Live Chat và WhatsApp về một nền tảng duy nhất. Việc này đảm bảo dữ liệu khách hàng không bị phân mảnh và nhân viên không bỏ sót việc.",
+      "after": "Tiếp nhận đa kênh: Đồng bộ luồng thông tin từ Email, Form Website, Live Chat và WhatsApp về một nền tảng duy nhất. [6] Việc này đảm bảo dữ liệu khách hàng không bị phân mảnh và nhân viên không bỏ sót việc."
+    },
+    {
+      "original_paragraph": 2051,
+      "reason": "4.5: nguồn cho phạm vi chủ đề theo tóm tắt thư mục; không gán nguồn cho định nghĩa/sơ đồ chưa kiểm chứng toàn văn",
+      "before": null,
+      "after": "Các nội dung mô hình dữ liệu mức quan niệm và thiết kế cơ sở dữ liệu thuộc phạm vi kiến thức được giới thiệu trong giáo trình phân tích thiết kế hệ thống thông tin [4]."
+    }
+  ],
+  "citation_locations": 18,
+  "references": [
+    "[1] PwC, “The loyalty illusion: Why companies think they’re winning when customers are walking away,” PwC, 29/09/2025. [Trực tuyến]. Có tại: https://www.pwc.com/us/en/services/consulting/commercial-excellence/library/2025-customer-experience-survey.html. [Truy cập: 03/12/2026].",
+    "[2] Salesforce Research, “State of Service, Seventh Edition,” Salesforce, 2025. [Trực tuyến]. Có tại: https://www.salesforce.com/en-ca/wp-content/uploads/sites/8/documents/PDF/salesforce-state-of-service-7th-edition-2025-ca.pdf. [Truy cập: 03/12/2026].",
+    "[3] Odoo S.A., “Helpdesk — Odoo 19.0 documentation,” Odoo. [Trực tuyến]. Có tại: https://www.odoo.com/documentation/19.0/applications/services/helpdesk.html. [Truy cập: 03/12/2026].",
+    "[4] Phan Tấn Tài và cộng sự, Giáo trình phân tích thiết kế hệ thống thông tin. Cần Thơ: Trường Đại học Cần Thơ, 2010. [Trực tuyến]. Thông tin thư mục: https://www.emiclib.com/Item/ItemDetail/1926101. [Truy cập: 03/12/2026].",
+    "[5] Odoo S.A., “Service level agreements (SLA) — Odoo 19.0 documentation,” Odoo. [Trực tuyến]. Có tại: https://www.odoo.com/documentation/19.0/applications/services/helpdesk/overview/sla.html. [Truy cập: 03/12/2026].",
+    "[6] Odoo S.A., “Receiving tickets — Odoo 19.0 documentation,” Odoo. [Trực tuyến]. Có tại: https://www.odoo.com/documentation/19.0/applications/services/helpdesk/overview/receiving_tickets.html. [Truy cập: 03/12/2026].",
+    "[7] Odoo S.A., “Customer ratings — Odoo 19.0 documentation,” Odoo. [Trực tuyến]. Có tại: https://www.odoo.com/documentation/19.0/applications/services/helpdesk/overview/ratings.html. [Truy cập: 03/12/2026].",
+    "[8] Odoo S.A., “Reporting — Odoo 19.0 documentation,” Odoo. [Trực tuyến]. Có tại: https://www.odoo.com/documentation/19.0/applications/services/helpdesk/overview/reports.html. [Truy cập: 03/12/2026]."
+  ],
+  "original_media": 54,
+  "original_tables": 48,
+  "unchanged_zip_parts": true
+}

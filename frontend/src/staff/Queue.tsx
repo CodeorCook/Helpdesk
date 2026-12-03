@@ -11,7 +11,13 @@ export function responseClock(createdAt: string, responseDue: string | null, now
   if (!Number.isFinite(duration) || duration <= 0) return null;
   const remaining = deadline - now;
   const seconds = remaining > 0 ? Math.ceil(remaining / 1000) : Math.floor(-remaining / 1000);
-  const time = `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
+  const hours=Math.floor(seconds/3600);
+  const minutes=Math.floor(seconds%3600/60);
+  const time = remaining > 0
+    ? `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`
+    : seconds>=86400
+      ? `${Math.floor(seconds/86400)} ngày ${hours%24} giờ ${minutes} phút`
+      : `${hours} giờ ${minutes} phút ${seconds%60} giây`;
   const tone: keyof typeof labels = remaining <= 0 ? 'overdue' : remaining <= duration / 2 ? 'soon' : 'waiting';
   return { tone, time };
 }
@@ -101,8 +107,7 @@ export function StaffQueue() {
           return <tr key={ticket.id} onClick={event => {
             if (event.target instanceof Element && !event.target.closest('a, button')) navigate(path);
           }}>
-            <td data-label="Yêu cầu"><Link className="text-link" to={path}>#HT-{ticket.id} · {ticket.title}</Link>
-              {ticket.recommended && <span className="badge staff-recommended-badge">Ưu tiên cho bạn</span>}</td>
+            <td data-label="Yêu cầu"><Link className="text-link" to={path}>#HT-{ticket.id} · {ticket.title}</Link></td>
             <td data-label="Loại hỗ trợ">{ticket.type_name ?? 'Chưa phân loại'}</td>
             <td data-label="Thời điểm gửi">{formatDate(ticket.created_at)}</td>
             <td data-label="Trạng thái chờ">{timing ? <div className={`queue-clock queue-tone-${timing.tone}`} title={ticket.sla_phase === 'provisional' ? 'Theo hạn phản hồi tạm tính đã lưu' : 'Theo hạn đã lưu; dữ liệu cũ chưa xác định tạm tính/chính thức'}>

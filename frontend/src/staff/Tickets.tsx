@@ -1,6 +1,6 @@
+import { InternalUnreadBadge, UnreadBadge } from '../chat/UnreadMessages';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { MessageCircle } from 'lucide-react';
 import { Button, Input } from '../components';
 import type { Catalog } from '../customer/api';
 import { formatDate } from '../customer/api';
@@ -39,10 +39,12 @@ export function StaffTickets() {
     const refresh = () => void load(true);
     const timer = window.setInterval(refresh, 30000);
     document.addEventListener('visibilitychange', refresh);
+    window.addEventListener('helpdesk-messages-changed', refresh);
     return () => {
       requestVersion.current++;
       window.clearInterval(timer);
       document.removeEventListener('visibilitychange', refresh);
+      window.removeEventListener('helpdesk-messages-changed', refresh);
     };
   }, [page, query, sort]);
   useEffect(() => {
@@ -112,8 +114,9 @@ export function StaffTickets() {
                         if (event.key === ' ') { event.preventDefault(); navigate(`/staff/tickets/${t.id}`); }
                       }}>#HT-{t.id} · {t.title}</Link>
                       <small>{formatDate(t.created_at)}</small>
-                      {!!t.unread_customer_messages && <span className="staff-unread-badge"><MessageCircle size={15} aria-hidden="true"/>
-                        {t.unread_customer_messages} tin nhắn mới từ Khách hàng</span>}
+                      <UnreadBadge count={t.unread_customer_messages} label="tin nhắn chưa đọc từ Khách hàng"/>
+                      <InternalUnreadBadge ticketId={t.id}/>
+
                     </td>
                     <td data-label="Nhóm hỗ trợ">{t.group_name || 'Chưa xác định'}</td>
                     <td data-label="Trạng thái">

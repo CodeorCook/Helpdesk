@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, Headset, Menu, X } from 'lucide-react';
 import { ThemeSwitcher } from './theme';
 import { useAuth } from './auth';
 import type { Role } from './api';
+import { authLink } from './authNavigation';
 
 export function Button({className='', ...props}: ButtonHTMLAttributes<HTMLButtonElement>) {
   return <button className={`button ${className}`} {...props}/>;
@@ -26,16 +27,16 @@ export function Header({simple=false}: {simple?:boolean}) {
     <Link className="button secondary header-action" to={user?`/${user.role}`:'/login'}>{user?'Không gian của bạn':'Đăng nhập'}<ArrowUpRight size={17}/></Link></>}<ThemeSwitcher/></PageContainer></header>;
 }
 export function Footer() {
-  return <footer><PageContainer><div className="footer-grid"><div><Brand/><p>Một nơi để tiếp nhận, xử lý và theo dõi yêu cầu hỗ trợ khách hàng.</p></div><div><strong>Khám phá</strong><a href="/#features">Tính năng</a><a href="/#process">Quy trình hỗ trợ</a><a href="/#faq">Câu hỏi thường gặp</a></div><div><strong>Hỗ trợ</strong><Link to="/support/new">Gửi yêu cầu hỗ trợ</Link><Link to="/support/lookup">Tra cứu phiếu</Link><Link to="/login">Đăng nhập</Link></div></div><div className="footer-bottom">© 2026 Hệ thống quản lý hỗ trợ khách hàng <span>Trải nghiệm hỗ trợ rõ ràng.</span></div></PageContainer></footer>;
+  return <footer><PageContainer><div className="footer-grid"><div><Brand/><p>Một nơi để tiếp nhận, xử lý và theo dõi yêu cầu hỗ trợ khách hàng.</p></div><div><strong>Khám phá</strong><a href="/#features">Tính năng</a><a href="/#process">Quy trình hỗ trợ</a><a href="/#faq">Câu hỏi thường gặp</a></div><div><strong>Hỗ trợ</strong><Link to="/customer/tickets/new">Gửi yêu cầu hỗ trợ</Link><Link to="/customer/tickets">Tra cứu phiếu</Link><Link to="/login">Đăng nhập</Link></div></div><div className="footer-bottom">© 2026 Hệ thống quản lý hỗ trợ khách hàng <span>Trải nghiệm hỗ trợ rõ ràng.</span></div></PageContainer></footer>;
 }
 export function StatusPage({title,children}: {title:string;children:ReactNode}) {
   return <><Header simple/><main className="status-page container"><span className="eyebrow">CỔNG HỖ TRỢ KHÁCH HÀNG</span><h1>{title}</h1>{children}<Link className="button" to="/">Về trang chủ <ArrowUpRight size={17}/></Link></main></>;
 }
 export function ProtectedRoute({role}: {role?:Role}) {
-  const {user,loading,error,refresh}=useAuth(); const location=useLocation();
+  const {user,loading,error,refresh,passwordChanged}=useAuth(); const location=useLocation();
   if(loading) return <StatusPage title="Đang kiểm tra phiên…"><p role="status">Vui lòng chờ trong giây lát.</p></StatusPage>;
   if(error) return <StatusPage title="Chưa thể kiểm tra phiên"><p role="alert">{error}</p><Button onClick={()=>void refresh()}>Thử lại</Button></StatusPage>;
-  if(!user) return <Navigate to="/login" replace state={{from:location.pathname}}/>;
-  if(role && user.role!==role) return <StatusPage title="Không đủ quyền truy cập"><p>Khu vực này dành cho một nhóm người dùng khác.</p><Link className="text-link" to={`/${user.role}`}>Đến không gian của bạn</Link></StatusPage>;
+  if(!user) return <Navigate to={passwordChanged?'/login':authLink('/login',location.pathname+location.search+location.hash)} replace state={passwordChanged?{passwordChanged:true}:undefined}/>;
+  if(role && user.role!==role) return <Navigate to={`/${user.role}`} replace/>;
   return <Outlet/>;
 }

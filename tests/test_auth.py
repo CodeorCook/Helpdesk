@@ -33,9 +33,12 @@ class AuthTests(unittest.TestCase):
                         "vai_tro": "QUAN_TRI_VIEN", "trang_thai": "HOAT_DONG", "ngay_cap_nhat": datetime.now(timezone.utc)}
         self.repository = patch.object(auth_service, "find_account", side_effect=lambda **kw: self.account)
         self.repository.start()
+        self.lock_reason = patch.object(auth_service, 'active_lock_reason', return_value=None)
+        self.lock_reason.start()
 
     def tearDown(self):
         self.repository.stop()
+        self.lock_reason.stop()
         self.client.close()
 
     def login(self):
@@ -64,7 +67,7 @@ class AuthTests(unittest.TestCase):
 
     def test_locked_account(self):
         self.account["trang_thai"] = "KHOA"
-        self.assertEqual(self.login().status_code, 401)
+        self.assertEqual(self.login().status_code, 403)
 
     def test_lock_and_role_changes_apply_to_existing_session(self):
         self.login()
@@ -76,7 +79,7 @@ class AuthTests(unittest.TestCase):
     def test_unlock_requires_a_fresh_session(self):
         self.assertEqual(self.login().status_code, 200)
         self.account["trang_thai"] = "KHOA"
-        self.assertEqual(self.login().status_code, 401)
+        self.assertEqual(self.login().status_code, 403)
         self.assertEqual(self.client.get("/api/v1/auth/me").status_code, 401)
         self.account["trang_thai"] = "HOAT_DONG"
         self.account["ngay_cap_nhat"] += timedelta(microseconds=1)

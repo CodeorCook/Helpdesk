@@ -1,3 +1,5 @@
+from schemas.conversation import InternalUnread, ReadCustomerMessages
+from services import internal_read_service
 from schemas.conversation import Conversation
 from services import conversation_service
 from fastapi import HTTPException
@@ -287,3 +289,14 @@ from services import escalation_service
 @router.post('/tickets/{ticket_id}/escalations/{request_id}/reject',response_model=Message,dependencies=[Depends(mutation_guard)])
 def reject_escalation(body:EscalationRequest,ticket_id:int=ID(),request_id:int=ID(),user:UserResponse=Depends(manager)):
     return escalation_service.reject(user.id,ticket_id,request_id,body)
+
+
+@router.get('/messages/internal-unread', response_model=InternalUnread)
+def internal_unread(user: UserResponse = Depends(manager)):
+    return internal_read_service.unread('manager', user.id)
+
+
+@router.post('/tickets/{ticket_id}/conversation/internal-read', status_code=204,
+             dependencies=[Depends(mutation_guard)])
+def internal_mark_read(body: ReadCustomerMessages, ticket_id: int = ID(), user: UserResponse = Depends(manager)):
+    internal_read_service.mark_read('manager', user.id, ticket_id, body.message_ids)

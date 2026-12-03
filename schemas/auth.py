@@ -57,3 +57,36 @@ class RegisterRequest(BaseModel):
 
 class RegisterResponse(BaseModel):
     message: str
+
+
+class ForgotPasswordRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    email: EmailStr = Field(max_length=150)
+    _email = field_validator('email', mode='before')(RegisterRequest.clean_email.__func__)
+
+
+class NewPasswordRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    password: str = Field(min_length=12, max_length=1024, repr=False, json_schema_extra={"writeOnly": True, "format": "password"})
+    password_confirmation: str = Field(min_length=1, max_length=1024, repr=False, json_schema_extra={"writeOnly": True, "format": "password"})
+    _strong = field_validator('password')(RegisterRequest.strong_password.__func__)
+
+    @model_validator(mode='after')
+    def matching(self):
+        if self.password != self.password_confirmation:
+            raise ValueError('Xác nhận mật khẩu không khớp.')
+        return self
+
+
+class ResetPasswordRequest(NewPasswordRequest):
+    token: str = Field(min_length=43, max_length=43, pattern=r'^[A-Za-z0-9_-]{43}$', repr=False, json_schema_extra={"writeOnly": True})
+
+
+class ChangePasswordRequest(NewPasswordRequest):
+    current_password: str = Field(min_length=1, max_length=1024, repr=False, json_schema_extra={"writeOnly": True, "format": "password"})
+
+    @model_validator(mode='after')
+    def different(self):
+        if self.current_password == self.password:
+            raise ValueError('Mật khẩu mới phải khác mật khẩu hiện tại.')
+        return self

@@ -12,7 +12,9 @@ import type { DetailData } from './Detail';
 type RequestMode = 'view' | 'edit' | 'cancel';
 export const usesRequestSummary = (status: string) => ['MOI', 'DA_HUY', 'DA_DONG'].includes(status);
 export function TicketStatus({ ticket }: { ticket: Ticket }) {
-  return <span className={`staff-status-badge staff-status-${ticket.status.toLowerCase()}`}>{ticket.status_label}</span>;
+  const rejected=ticket.termination_kind==='TU_CHOI_YEU_CAU';
+  const label=rejected?'Đã đóng – Nhân viên từ chối':ticket.status==='DA_HUY'?'Đã hủy':ticket.status==='DA_DONG'?'Đã đóng':ticket.status_label;
+  return <span className={`staff-status-badge staff-status-${rejected?'da_huy':ticket.status.toLowerCase()}`}>{label}</span>;
 }
 
 export function RequestSummary({ id, initial, close, changed }: {
@@ -143,7 +145,7 @@ export function RequestSummary({ id, initial, close, changed }: {
           {data.history.length > 0 && <details><summary>Lịch sử trạng thái</summary><ol className="timeline">{data.history.map((item, i) =>
             <li key={i}>{item.current} · {formatDate(item.created_at)}</li>)}</ol></details>}
         </>}
-        {data.end_reason && <p className="preserve-text"><strong>{data.termination_kind === 'TU_CHOI_YEU_CAU' ? 'Lý do không tiếp nhận: ' : data.status === 'DA_HUY' ? 'Lý do hủy: ' : 'Lý do đóng: '}</strong>{data.end_reason}</p>}
+        {data.end_reason && <p className="preserve-text"><strong>{data.termination_kind === 'TU_CHOI_YEU_CAU' ? 'Lý do từ chối: ' : data.status === 'DA_HUY' ? 'Lý do hủy: ' : 'Lý do đóng: '}</strong>{data.end_reason}</p>}
         {data.termination_kind === 'TU_CHOI_YEU_CAU' && data.closed_at && <p>Thời điểm xử lý: {formatDate(data.closed_at)}</p>}
         {data.status === 'DA_DONG' && data.termination_kind !== 'TU_CHOI_YEU_CAU' && <Completion data={data} reload={reload}/>}
         {!usesRequestSummary(data.status) && <p><Link className="text-link" to={`/customer/tickets/${id}`} onClick={close}>Mở chi tiết và hội thoại</Link></p>}

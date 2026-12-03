@@ -1,3 +1,6 @@
+from schemas.conversation import InternalUnread
+from services import internal_read_service
+from schemas.staff import CustomerOption
 from schemas.conversation import Conversation, ReadCustomerMessages
 from services import conversation_service
 from fastapi import HTTPException
@@ -67,7 +70,7 @@ def reject(body: StaffReject, ticket_id: int = ID(), user: UserResponse = Depend
     return service.reject(user.id, ticket_id, body)
 
 
-@router.get('/customers', response_model=list[Person])
+@router.get('/customers', response_model=list[CustomerOption])
 def customers(search: str = Query('',max_length=150),user: UserResponse = Depends(staff)):
     return service.customers(user.id,search)
 
@@ -167,3 +170,14 @@ def escalate(body:EscalationRequest,ticket_id:int=ID(),user:UserResponse=Depends
 @router.get('/tickets/{ticket_id}/escalations',response_model=list[Escalation])
 def escalation_history(ticket_id:int=ID(),user:UserResponse=Depends(staff)):
     return escalation_service.staff_history(user.id,ticket_id)
+
+
+@router.get('/messages/internal-unread', response_model=InternalUnread)
+def internal_unread(user: UserResponse = Depends(staff)):
+    return internal_read_service.unread('staff', user.id)
+
+
+@router.post('/tickets/{ticket_id}/conversation/internal-read', status_code=204,
+             dependencies=[Depends(mutation_guard)])
+def internal_mark_read(body: ReadCustomerMessages, ticket_id: int = ID(), user: UserResponse = Depends(staff)):
+    internal_read_service.mark_read('staff', user.id, ticket_id, body.message_ids)

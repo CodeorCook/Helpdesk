@@ -20,9 +20,9 @@ test('home, navigation, FAQ and responsive layout',async({page},testInfo)=>{
 test('CTAs and all protected routes require login; login layout and 404',async({page},testInfo)=>{
   await page.goto('/',{waitUntil:'domcontentloaded'});
   await page.getByRole('link',{name:'Gửi yêu cầu hỗ trợ',exact:true}).first().click();
-  await expect(page).toHaveURL('/login');
+  await expect(page).toHaveURL('/login?returnTo=%2Fcustomer%2Ftickets%2Fnew');
   await expect(page.getByRole('heading',{name:'Chào mừng trở lại!'})).toBeVisible();
-  await expect(page.getByLabel('Ghi nhớ đăng nhập')).toBeDisabled();
+  await expect(page.getByLabel('Ghi nhớ đăng nhập')).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
   await page.getByLabel('Mật khẩu',{exact:true}).fill('temporary-browser-check');
   await page.getByRole('button',{name:'Hiện mật khẩu',exact:true}).click();
@@ -31,7 +31,10 @@ test('CTAs and all protected routes require login; login layout and 404',async({
   await page.getByLabel('Mật khẩu',{exact:true}).clear();
   await page.screenshot({path:`test-results/login-${testInfo.project.name}.png`,fullPage:true});
   for(const path of ['/customer','/customer/tickets','/customer/tickets/new','/customer/profile','/staff','/manager','/support/new','/support/lookup']){
-    await page.goto(path,{waitUntil:'domcontentloaded'});await expect(page).toHaveURL('/login');
+    await page.goto(path,{waitUntil:'domcontentloaded'});
+    await expect(page).toHaveURL(/\/login\?returnTo=/);
+    const destination=path==='/support/new'?'/customer/tickets/new':path==='/support/lookup'?'/customer/tickets':path;
+    expect(new URL(page.url()).searchParams.get('returnTo')).toBe(destination);
   }
   await page.goto('/not-a-real-route',{waitUntil:'domcontentloaded'});
   await expect(page.getByRole('heading',{name:'404 · Không tìm thấy trang'})).toBeVisible();

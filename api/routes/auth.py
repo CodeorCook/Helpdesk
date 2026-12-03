@@ -1,6 +1,10 @@
 from collections import defaultdict, deque
 from threading import Lock
 from time import monotonic
+from time import sleep
+import hashlib
+import hmac
+import secrets
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response
 
@@ -8,11 +12,59 @@ from core.security import (COOKIE_NAME, check_csrf, check_origin, decode_session
                            csrf_for, issue_session, secure_cookie, session_seconds, signing_key)
 from schemas.auth import LoginRequest, RegisterRequest, RegisterResponse, SessionResponse, UserResponse
 from services import auth_service
+from services import password_service
+from schemas.auth import ForgotPasswordRequest, ResetPasswordRequest, ChangePasswordRequest
 
 router = APIRouter(prefix="/api/v1", tags=["Xác thực"])
 _attempts: dict[str, deque] = defaultdict(deque)
 _lock = Lock()
 _registrations: dict[str, deque] = defaultdict(deque)
+_password_attempts: dict[str, deque] = defaultdict(deque)
+
+
+def limit_password(request, kind, email=None):
+    """Process-local limits plus DB issuance cooldown; gateway limits needed for multi-worker deployment."""
+    now = monotonic()
+    address = request.client.host if request.client else 'unknown'
+    with _lock:
+        for key in list(_password_attempts):
+            while _password_attempts[key] and _password_attempts[key][0] <= now - 3600:
+                _password_attempts[key].popleft()
+            if not _password_attempts[key]:
+                del _password_attempts[key]
+        queue = _password_attempts[f'{kind}:ip:{address}']
+        if len(queue) >= 20 or sum(t > now - 60 for t in queue) >= (5 if kind == 'forgot' else 10):
+            raise HTTPException(429, 'Bạn gửi quá nhiều yêu cầu. Vui lòng thử lại sau.', headers={'Retry-After':'60'})
+        queue.append(now)
+        if email is not None:
+            digest = hmac.new(signing_key().encode(), email.encode(), hashlib.sha256).hexdigest()
+            queue = _password_attempts['email:' + digest]
+            if len(queue) >= 3:
+                return False
+            queue.append(now)
+    return True
+
+
+@router.post('/auth/forgot-password', response_model=RegisterResponse)
+def forgot_password(body: ForgotPasswordRequest, request: Request):
+    check_origin(request)
+    start = monotonic()
+    try:
+        if limit_password(request, 'forgot', str(body.email)):
+            password_service.forgot(str(body.email))
+    finally:
+        # Same response floor/jitter for eligible, unknown, locked and throttled email addresses.
+        sleep(max(0, 0.5 + secrets.randbelow(51)/1000 - (monotonic()-start)))
+    return RegisterResponse(message=password_service.NEUTRAL)
+
+
+@router.post('/auth/reset-password', response_model=RegisterResponse)
+def reset_password(body: ResetPasswordRequest, request: Request, response: Response):
+    check_origin(request)
+    limit_password(request, 'reset')
+    password_service.reset(body)
+    response.delete_cookie(COOKIE_NAME, path='/api/v1', secure=secure_cookie(), httponly=True, samesite='lax')
+    return RegisterResponse(message='Đặt lại mật khẩu thành công. Vui lòng đăng nhập bằng mật khẩu mới.')
 
 
 @router.post("/auth/register", response_model=RegisterResponse, status_code=201)
@@ -59,6 +111,16 @@ def session_claims(request: Request):
 
 def authenticated_user(claims: dict = Depends(session_claims)) -> UserResponse:
     return auth_service.current_user(claims["sub"], claims["account_version"])
+
+
+@router.post('/auth/change-password', response_model=RegisterResponse)
+def change_password(body: ChangePasswordRequest, request: Request, response: Response,
+                    user: UserResponse = Depends(authenticated_user), claims: dict = Depends(session_claims)):
+    check_csrf(request, claims)
+    limit_password(request, 'change')
+    password_service.change(user.id, claims['account_version'], body)
+    response.delete_cookie(COOKIE_NAME, path='/api/v1', secure=secure_cookie(), httponly=True, samesite='lax')
+    return RegisterResponse(message='Đổi mật khẩu thành công. Vui lòng đăng nhập lại để tiếp tục sử dụng.')
 
 
 def require_role(role: str):

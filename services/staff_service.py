@@ -100,7 +100,7 @@ def active_assignment(cur, ticket_id):
     return cur.fetchone()
 
 
-def processor(cur, user_id, ticket_id):
+def processor(cur, user_id, ticket_id, allow_resolved=False):
     lock_operations(cur)
     ticket = row(cur, user_id, ticket_id, True)
     assignment = active_assignment(cur, ticket_id)
@@ -108,7 +108,7 @@ def processor(cur, user_id, ticket_id):
         raise HTTPException(409, 'Phân công đã thay đổi hoặc bạn không phải người phụ trách. Hãy làm mới phiếu.')
     if str(user_id) not in {v['id'] for v in eligible(cur, ticket['group_id'])}:
         raise HTTPException(403, 'Bạn không còn thuộc nhóm hoạt động của phiếu. Vui lòng liên hệ Quản lý.')
-    if ticket['status'] not in ('DANG_XU_LY', 'TAM_DUNG'):
+    if ticket['status'] not in (('DANG_XU_LY', 'TAM_DUNG','DA_GIAI_QUYET') if allow_resolved else ('DANG_XU_LY', 'TAM_DUNG')):
         raise HTTPException(409, 'Phiếu đã giải quyết hoặc kết thúc; không thể tiếp tục xử lý.')
     return ticket, assignment
 
@@ -235,7 +235,7 @@ def overview(user_id):
 def change_status(cur, user_id, ticket_id, old, target):
     execute(cur,'SELECT tt_ma FROM {trang_thai} WHERE ma=%s',(target,)); new=cur.fetchone()
     if new is None: raise HTTPException(409,'Thiếu trạng thái trong cấu hình.')
-    execute(cur,"UPDATE {phieu_ho_tro} SET tt_ma=%s,ngay_giai_quyet=CASE WHEN %s='DA_GIAI_QUYET' THEN now() ELSE ngay_giai_quyet END WHERE phieu_ma=%s",(new['tt_ma'],target,ticket_id))
+    execute(cur,"UPDATE {phieu_ho_tro} SET tt_ma=%s,ngay_giai_quyet=CASE WHEN %s='DA_GIAI_QUYET' THEN now() ELSE ngay_giai_quyet END,ngay_dong=CASE WHEN %s='DA_DONG' THEN now() ELSE ngay_dong END WHERE phieu_ma=%s",(new['tt_ma'],target,target,ticket_id))
     execute(cur,'SELECT tt_ma FROM {trang_thai} WHERE ma=%s',(old,)); previous=cur.fetchone()['tt_ma']
     customer.add_history(cur,ticket_id,previous,new['tt_ma'],user_id)
 
@@ -316,7 +316,7 @@ def customers(user_id, search):
     with staff_cursor(user_id) as cur:
         if len(search.strip()) < 2: return []
         escaped=search.strip().replace('\\','\\\\').replace('%','\\%').replace('_','\\_')
-        execute(cur,"SELECT n.nd_ma::text id,n.ho_ten name FROM {khach_hang} k JOIN {nguoi_dung} n USING(nd_ma) WHERE n.vai_tro='KHACH_HANG' AND n.trang_thai='HOAT_DONG' AND (n.ho_ten ILIKE %s OR lower(n.email)=lower(%s) OR n.nd_ma::text=%s) ORDER BY n.nd_ma LIMIT 20",('%'+escaped+'%',search.strip(),search.strip()))
+        execute(cur,"SELECT n.nd_ma::text id,n.ho_ten name,n.email FROM {khach_hang} k JOIN {nguoi_dung} n USING(nd_ma) WHERE n.vai_tro='KHACH_HANG' AND n.trang_thai='HOAT_DONG' AND (n.ho_ten ILIKE %s OR n.email ILIKE %s OR n.nd_ma::text=%s) ORDER BY n.nd_ma LIMIT 8",('%'+escaped+'%','%'+escaped+'%',search.strip().removeprefix('#')))
         return cur.fetchall()
 
 
@@ -370,9 +370,16 @@ def transfer(user_id,ticket_id,body):
 def update_status(user_id,ticket_id,body):
     allowed={'DANG_XU_LY':{'TAM_DUNG','DA_GIAI_QUYET'},'TAM_DUNG':{'DANG_XU_LY','DA_GIAI_QUYET'}}
     with staff_cursor(user_id,mutation=True) as cur:
-        ticket,_=processor(cur,user_id,ticket_id)
-        if body.status not in allowed.get(ticket['status'],set()):raise HTTPException(409,'Chuyển trạng thái không hợp lệ.')
-        change_status(cur,user_id,ticket_id,ticket['status'],body.status)
+        completing=body.status=='DA_GIAI_QUYET'
+        ticket,_=processor(cur,user_id,ticket_id,allow_resolved=completing)
+        if body.expected_updated_at is not None and ticket['updated_at']!=body.expected_updated_at:
+            raise HTTPException(409,'Phiếu đã thay đổi. Hãy làm mới trước khi xác nhận.')
+        if completing and (not body.confirm_complete or body.expected_updated_at is None):
+            raise HTTPException(409,'Cần xác nhận giải quyết và đóng phiếu với phiên bản hiện tại.')
+        legacy=completing and ticket['status']=='DA_GIAI_QUYET'
+        if not legacy and body.status not in allowed.get(ticket['status'],set()):raise HTTPException(409,'Chuyển trạng thái không hợp lệ.')
+        if not legacy:change_status(cur,user_id,ticket_id,ticket['status'],body.status)
+        if completing:change_status(cur,user_id,ticket_id,'DA_GIAI_QUYET','DA_DONG')
         return row(cur,user_id,ticket_id)
 
 
@@ -398,6 +405,7 @@ def detail(user_id,ticket_id):
         assignment=active_assignment(cur,ticket_id)
         ticket['assignment_id']=str(assignment['pc_ma']) if assignment else None
         ticket['can_process']=ticket['status'] in ('DANG_XU_LY','TAM_DUNG') and ticket['assigned_id']==str(user_id) and assignment is not None and str(assignment['nhan_vien_ma'])==str(user_id) and str(user_id) in {p['id'] for p in eligible(cur,ticket['group_id'])}
+        ticket['can_complete_legacy']=ticket['status']=='DA_GIAI_QUYET' and ticket['assigned_id']==str(user_id) and assignment is not None and str(assignment['nhan_vien_ma'])==str(user_id) and str(user_id) in {p['id'] for p in eligible(cur,ticket['group_id'])}
         execute(cur,'SELECT nhom_ma::text id FROM {xu_ly_mac_dinh} WHERE ht_ma=%s',(ticket['type_id'],));default=cur.fetchone()
         ticket['routing_warning']='Loại hiện tại có nhóm mặc định khác hoặc chưa cấu hình. Giữ nguyên nhóm/người phụ trách; liên hệ Quản lý để điều phối khác nhóm.' if ticket['assigned_id'] and (not default or default['id']!=ticket['group_id']) else None
         return ticket

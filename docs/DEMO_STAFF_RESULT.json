@@ -1,0 +1,397 @@
+{
+  "database": "DB_HELPDESK",
+  "schema": "helpdesk",
+  "mode": "apply",
+  "committed": true,
+  "old_user_count": 9,
+  "created": 32,
+  "planned": 32,
+  "links_created": 32,
+  "hashes_verified": 32,
+  "protected_data_unchanged": true,
+  "groups": [
+    {
+      "group_id": 9,
+      "group_name": "Tư vấn và đơn hàng",
+      "before": 1,
+      "needed": 5,
+      "added": 5,
+      "emails": [
+        "nhanvien01@gmail.com",
+        "nhanvien02@gmail.com",
+        "nhanvien03@gmail.com",
+        "nhanvien04@gmail.com",
+        "nhanvien05@gmail.com"
+      ],
+      "after": 6
+    },
+    {
+      "group_id": 13,
+      "group_name": "Bảo hành và bảo trì",
+      "before": 1,
+      "needed": 5,
+      "added": 5,
+      "emails": [
+        "nhanvien06@gmail.com",
+        "nhanvien07@gmail.com",
+        "nhanvien08@gmail.com",
+        "nhanvien09@gmail.com",
+        "nhanvien10@gmail.com"
+      ],
+      "after": 6
+    },
+    {
+      "group_id": 15,
+      "group_name": "Chất lượng và đổi trả",
+      "before": 1,
+      "needed": 5,
+      "added": 5,
+      "emails": [
+        "nhanvien11@gmail.com",
+        "nhanvien12@gmail.com",
+        "nhanvien13@gmail.com",
+        "nhanvien14@gmail.com",
+        "nhanvien15@gmail.com"
+      ],
+      "after": 6
+    },
+    {
+      "group_id": 161,
+      "group_name": "Test nhóm mới",
+      "before": 1,
+      "needed": 5,
+      "added": 5,
+      "emails": [
+        "nhanvien16@gmail.com",
+        "nhanvien17@gmail.com",
+        "nhanvien18@gmail.com",
+        "nhanvien19@gmail.com",
+        "nhanvien20@gmail.com"
+      ],
+      "after": 6
+    },
+    {
+      "group_id": 12,
+      "group_name": "Giao hàng và lắp đặt",
+      "before": 0,
+      "needed": 6,
+      "added": 6,
+      "emails": [
+        "nhanvien21@gmail.com",
+        "nhanvien22@gmail.com",
+        "nhanvien23@gmail.com",
+        "nhanvien24@gmail.com",
+        "nhanvien25@gmail.com",
+        "nhanvien26@gmail.com"
+      ],
+      "after": 6
+    },
+    {
+      "group_id": 208,
+      "group_name": "Test 2611",
+      "before": 0,
+      "needed": 6,
+      "added": 6,
+      "emails": [
+        "nhanvien27@gmail.com",
+        "nhanvien28@gmail.com",
+        "nhanvien29@gmail.com",
+        "nhanvien30@gmail.com",
+        "nhanvien31@gmail.com",
+        "nhanvien32@gmail.com"
+      ],
+      "after": 6
+    }
+  ],
+  "accounts": [
+    {
+      "number": 1,
+      "email": "nhanvien01@gmail.com",
+      "name": "Nhân viên 01",
+      "group_id": 9,
+      "group_name": "Tư vấn và đơn hàng",
+      "status": "HOAT_DONG",
+      "id": 939
+    },
+    {
+      "number": 2,
+      "email": "nhanvien02@gmail.com",
+      "name": "Nhân viên 02",
+      "group_id": 9,
+      "group_name": "Tư vấn và đơn hàng",
+      "status": "HOAT_DONG",
+      "id": 940
+    },
+    {
+      "number": 3,
+      "email": "nhanvien03@gmail.com",
+      "name": "Nhân viên 03",
+      "group_id": 9,
+      "group_name": "Tư vấn và đơn hàng",
+      "status": "HOAT_DONG",
+      "id": 941
+    },
+    {
+      "number": 4,
+      "email": "nhanvien04@gmail.com",
+      "name": "Nhân viên 04",
+      "group_id": 9,
+      "group_name": "Tư vấn và đơn hàng",
+      "status": "HOAT_DONG",
+      "id": 942
+    },
+    {
+      "number": 5,
+      "email": "nhanvien05@gmail.com",
+      "name": "Nhân viên 05",
+      "group_id": 9,
+      "group_name": "Tư vấn và đơn hàng",
+      "status": "HOAT_DONG",
+      "id": 943
+    },
+    {
+      "number": 6,
+      "email": "nhanvien06@gmail.com",
+      "name": "Nhân viên 06",
+      "group_id": 13,
+      "group_name": "Bảo hành và bảo trì",
+      "status": "HOAT_DONG",
+      "id": 944
+    },
+    {
+      "number": 7,
+      "email": "nhanvien07@gmail.com",
+      "name": "Nhân viên 07",
+      "group_id": 13,
+      "group_name": "Bảo hành và bảo trì",
+      "status": "HOAT_DONG",
+      "id": 945
+    },
+    {
+      "number": 8,
+      "email": "nhanvien08@gmail.com",
+      "name": "Nhân viên 08",
+      "group_id": 13,
+      "group_name": "Bảo hành và bảo trì",
+      "status": "HOAT_DONG",
+      "id": 946
+    },
+    {
+      "number": 9,
+      "email": "nhanvien09@gmail.com",
+      "name": "Nhân viên 09",
+      "group_id": 13,
+      "group_name": "Bảo hành và bảo trì",
+      "status": "HOAT_DONG",
+      "id": 947
+    },
+    {
+      "number": 10,
+      "email": "nhanvien10@gmail.com",
+      "name": "Nhân viên 10",
+      "group_id": 13,
+      "group_name": "Bảo hành và bảo trì",
+      "status": "HOAT_DONG",
+      "id": 948
+    },
+    {
+      "number": 11,
+      "email": "nhanvien11@gmail.com",
+      "name": "Nhân viên 11",
+      "group_id": 15,
+      "group_name": "Chất lượng và đổi trả",
+      "status": "HOAT_DONG",
+      "id": 949
+    },
+    {
+      "number": 12,
+      "email": "nhanvien12@gmail.com",
+      "name": "Nhân viên 12",
+      "group_id": 15,
+      "group_name": "Chất lượng và đổi trả",
+      "status": "HOAT_DONG",
+      "id": 950
+    },
+    {
+      "number": 13,
+      "email": "nhanvien13@gmail.com",
+      "name": "Nhân viên 13",
+      "group_id": 15,
+      "group_name": "Chất lượng và đổi trả",
+      "status": "HOAT_DONG",
+      "id": 951
+    },
+    {
+      "number": 14,
+      "email": "nhanvien14@gmail.com",
+      "name": "Nhân viên 14",
+      "group_id": 15,
+      "group_name": "Chất lượng và đổi trả",
+      "status": "HOAT_DONG",
+      "id": 952
+    },
+    {
+      "number": 15,
+      "email": "nhanvien15@gmail.com",
+      "name": "Nhân viên 15",
+      "group_id": 15,
+      "group_name": "Chất lượng và đổi trả",
+      "status": "HOAT_DONG",
+      "id": 953
+    },
+    {
+      "number": 16,
+      "email": "nhanvien16@gmail.com",
+      "name": "Nhân viên 16",
+      "group_id": 161,
+      "group_name": "Test nhóm mới",
+      "status": "HOAT_DONG",
+      "id": 954
+    },
+    {
+      "number": 17,
+      "email": "nhanvien17@gmail.com",
+      "name": "Nhân viên 17",
+      "group_id": 161,
+      "group_name": "Test nhóm mới",
+      "status": "HOAT_DONG",
+      "id": 955
+    },
+    {
+      "number": 18,
+      "email": "nhanvien18@gmail.com",
+      "name": "Nhân viên 18",
+      "group_id": 161,
+      "group_name": "Test nhóm mới",
+      "status": "HOAT_DONG",
+      "id": 956
+    },
+    {
+      "number": 19,
+      "email": "nhanvien19@gmail.com",
+      "name": "Nhân viên 19",
+      "group_id": 161,
+      "group_name": "Test nhóm mới",
+      "status": "HOAT_DONG",
+      "id": 957
+    },
+    {
+      "number": 20,
+      "email": "nhanvien20@gmail.com",
+      "name": "Nhân viên 20",
+      "group_id": 161,
+      "group_name": "Test nhóm mới",
+      "status": "HOAT_DONG",
+      "id": 958
+    },
+    {
+      "number": 21,
+      "email": "nhanvien21@gmail.com",
+      "name": "Nhân viên 21",
+      "group_id": 12,
+      "group_name": "Giao hàng và lắp đặt",
+      "status": "HOAT_DONG",
+      "id": 959
+    },
+    {
+      "number": 22,
+      "email": "nhanvien22@gmail.com",
+      "name": "Nhân viên 22",
+      "group_id": 12,
+      "group_name": "Giao hàng và lắp đặt",
+      "status": "HOAT_DONG",
+      "id": 960
+    },
+    {
+      "number": 23,
+      "email": "nhanvien23@gmail.com",
+      "name": "Nhân viên 23",
+      "group_id": 12,
+      "group_name": "Giao hàng và lắp đặt",
+      "status": "HOAT_DONG",
+      "id": 961
+    },
+    {
+      "number": 24,
+      "email": "nhanvien24@gmail.com",
+      "name": "Nhân viên 24",
+      "group_id": 12,
+      "group_name": "Giao hàng và lắp đặt",
+      "status": "HOAT_DONG",
+      "id": 962
+    },
+    {
+      "number": 25,
+      "email": "nhanvien25@gmail.com",
+      "name": "Nhân viên 25",
+      "group_id": 12,
+      "group_name": "Giao hàng và lắp đặt",
+      "status": "HOAT_DONG",
+      "id": 963
+    },
+    {
+      "number": 26,
+      "email": "nhanvien26@gmail.com",
+      "name": "Nhân viên 26",
+      "group_id": 12,
+      "group_name": "Giao hàng và lắp đặt",
+      "status": "HOAT_DONG",
+      "id": 964
+    },
+    {
+      "number": 27,
+      "email": "nhanvien27@gmail.com",
+      "name": "Nhân viên 27",
+      "group_id": 208,
+      "group_name": "Test 2611",
+      "status": "HOAT_DONG",
+      "id": 965
+    },
+    {
+      "number": 28,
+      "email": "nhanvien28@gmail.com",
+      "name": "Nhân viên 28",
+      "group_id": 208,
+      "group_name": "Test 2611",
+      "status": "HOAT_DONG",
+      "id": 966
+    },
+    {
+      "number": 29,
+      "email": "nhanvien29@gmail.com",
+      "name": "Nhân viên 29",
+      "group_id": 208,
+      "group_name": "Test 2611",
+      "status": "HOAT_DONG",
+      "id": 967
+    },
+    {
+      "number": 30,
+      "email": "nhanvien30@gmail.com",
+      "name": "Nhân viên 30",
+      "group_id": 208,
+      "group_name": "Test 2611",
+      "status": "HOAT_DONG",
+      "id": 968
+    },
+    {
+      "number": 31,
+      "email": "nhanvien31@gmail.com",
+      "name": "Nhân viên 31",
+      "group_id": 208,
+      "group_name": "Test 2611",
+      "status": "HOAT_DONG",
+      "id": 969
+    },
+    {
+      "number": 32,
+      "email": "nhanvien32@gmail.com",
+      "name": "Nhân viên 32",
+      "group_id": 208,
+      "group_name": "Test 2611",
+      "status": "HOAT_DONG",
+      "id": 970
+    }
+  ],
+  "idempotent_pass": true
+}

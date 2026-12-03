@@ -1,0 +1,364 @@
+[
+  {
+    "number": 1,
+    "file": "01_trang_chu.png",
+    "caption": "Trang giới thiệu hệ thống",
+    "route": "/",
+    "crop": [
+      0,
+      0,
+      1440,
+      1000
+    ]
+  },
+  {
+    "number": 2,
+    "file": "02_dang_nhap.png",
+    "caption": "Đăng nhập hệ thống",
+    "route": "/login",
+    "crop": null
+  },
+  {
+    "number": 3,
+    "file": "03_dang_ky.png",
+    "caption": "Đăng ký tài khoản Khách hàng",
+    "route": "/register",
+    "crop": null
+  },
+  {
+    "number": 4,
+    "file": "04_khach_hang_tong_quan.png",
+    "caption": "Tổng quan dành cho Khách hàng",
+    "route": "/customer",
+    "crop": [
+      480,
+      175,
+      1230,
+      740
+    ]
+  },
+  {
+    "number": 5,
+    "file": "05_khach_hang_tao_yeu_cau.png",
+    "caption": "Tạo Phiếu yêu cầu",
+    "route": "/customer/tickets/new",
+    "crop": [
+      565,
+      160,
+      1150,
+      740
+    ]
+  },
+  {
+    "number": 6,
+    "file": "06_khach_hang_lich_su.png",
+    "caption": "Lịch sử yêu cầu của Khách hàng",
+    "route": "/customer/tickets",
+    "crop": [
+      480,
+      175,
+      1230,
+      760
+    ]
+  },
+  {
+    "number": 7,
+    "file": "11_khach_hang_sua_yeu_cau.png",
+    "caption": "Chỉnh sửa Phiếu yêu cầu chưa được tiếp nhận",
+    "route": "/customer/tickets",
+    "crop": [
+      448,
+      147,
+      1088,
+      756
+    ]
+  },
+  {
+    "number": 8,
+    "file": "38_khach_hang_chi_tiet_ho_tro.png",
+    "caption": "Hội thoại và thông tin SLA của Phiếu hỗ trợ",
+    "route": "/customer/tickets/521",
+    "crop": [
+      480,
+      265,
+      1220,
+      810
+    ]
+  },
+  {
+    "number": 9,
+    "file": "07_khach_hang_danh_gia.png",
+    "caption": "Danh sách đánh giá hỗ trợ",
+    "route": "/customer/reviews",
+    "crop": [
+      480,
+      175,
+      1230,
+      665
+    ]
+  },
+  {
+    "number": 10,
+    "file": "08_khach_hang_popup_danh_gia.png",
+    "caption": "Hộp thoại gửi đánh giá hỗ trợ",
+    "route": "/customer/reviews",
+    "crop": [
+      448,
+      115,
+      1088,
+      790
+    ]
+  },
+  {
+    "number": 11,
+    "file": "09_khach_hang_xem_danh_gia.png",
+    "caption": "Xem nội dung đánh giá đã gửi",
+    "route": "/customer/reviews",
+    "crop": [
+      448,
+      205,
+      1088,
+      699
+    ]
+  },
+  {
+    "number": 12,
+    "file": "12_nhan_vien_tong_quan.png",
+    "caption": "Tổng quan công việc Nhân viên hỗ trợ",
+    "route": "/staff",
+    "crop": [
+      375,
+      175,
+      1345,
+      680
+    ]
+  },
+  {
+    "number": 13,
+    "file": "14_nhan_vien_hang_doi.png",
+    "caption": "Hàng đợi yêu cầu chờ tiếp nhận",
+    "route": "/staff/queue",
+    "crop": [
+      445,
+      178,
+      1300,
+      625
+    ]
+  },
+  {
+    "number": 14,
+    "file": "15_nhan_vien_xet_duyet.png",
+    "caption": "Xem yêu cầu và lập Phiếu hỗ trợ",
+    "route": "/staff/requests/522",
+    "crop": [
+      545,
+      146,
+      1115,
+      810
+    ]
+  },
+  {
+    "number": 15,
+    "file": "16_nhan_vien_khong_tiep_nhan.png",
+    "caption": "Xác nhận không tiếp nhận yêu cầu",
+    "route": "/staff/requests/522",
+    "crop": [
+      448,
+      247,
+      1088,
+      657
+    ]
+  },
+  {
+    "number": 16,
+    "file": "18_nhan_vien_chi_tiet.png",
+    "caption": "Không gian xử lý Phiếu hỗ trợ của nhân viên",
+    "route": "/staff/tickets/521",
+    "crop": [
+      550,
+      145,
+      1110,
+      700
+    ]
+  },
+  {
+    "number": 17,
+    "file": "19_nhan_vien_dieu_phoi_khan.png",
+    "caption": "Gửi yêu cầu điều phối khẩn lên Quản lý",
+    "route": "/staff/tickets/521",
+    "crop": [
+      448,
+      143,
+      1088,
+      762
+    ]
+  },
+  {
+    "number": 18,
+    "file": "21_quan_ly_tong_quan.png",
+    "caption": "Tổng quan Helpdesk dành cho Quản lý",
+    "route": "/manager",
+    "crop": [
+      480,
+      157,
+      1220,
+      567
+    ]
+  },
+  {
+    "number": 19,
+    "file": "22_quan_ly_tong_quan_tiep.png",
+    "caption": "Phân bổ công việc và chỉ số chất lượng dịch vụ",
+    "route": "/manager",
+    "crop": [
+      480,
+      87,
+      1220,
+      355
+    ]
+  },
+  {
+    "number": 20,
+    "file": "24_quan_ly_tao_nhan_vien.png",
+    "caption": "Tạo tài khoản Nhân viên hỗ trợ",
+    "route": "/manager/users",
+    "crop": [
+      498,
+      135,
+      1038,
+      769
+    ]
+  },
+  {
+    "number": 21,
+    "file": "26_quan_ly_chi_tiet_nhom.png",
+    "caption": "Chi tiết nhóm hỗ trợ và thành viên",
+    "route": "/manager/groups",
+    "crop": [
+      421,
+      130,
+      1115,
+      774
+    ]
+  },
+  {
+    "number": 22,
+    "file": "27_quan_ly_anh_xa.png",
+    "caption": "Cập nhật chuyên môn và nhóm mặc định của loại hỗ trợ",
+    "route": "/manager/groups",
+    "crop": [
+      421,
+      232,
+      1114,
+      671
+    ]
+  },
+  {
+    "number": 23,
+    "file": "28_quan_ly_loai_ho_tro.png",
+    "caption": "Quản lý danh mục loại hỗ trợ",
+    "route": "/manager/groups?tab=types",
+    "crop": [
+      480,
+      160,
+      1220,
+      789
+    ]
+  },
+  {
+    "number": 24,
+    "file": "29_quan_ly_giam_sat.png",
+    "caption": "Giám sát và điều phối phiếu",
+    "route": "/manager/tickets",
+    "crop": [
+      480,
+      170,
+      1230,
+      771
+    ]
+  },
+  {
+    "number": 25,
+    "file": "31_quan_ly_phan_cong.png",
+    "caption": "Hộp thoại phân công lại Phiếu hỗ trợ",
+    "route": "/manager/tickets/521",
+    "crop": [
+      498,
+      148,
+      1038,
+      754
+    ]
+  },
+  {
+    "number": 26,
+    "file": "32_quan_ly_sla.png",
+    "caption": "Danh sách chính sách SLA theo mức ưu tiên",
+    "route": "/manager/sla",
+    "crop": [
+      488,
+      160,
+      1230,
+      470
+    ]
+  },
+  {
+    "number": 27,
+    "file": "33_quan_ly_tao_sla.png",
+    "caption": "Tạo phiên bản chính sách SLA",
+    "route": "/manager/sla",
+    "crop": [
+      588,
+      253,
+      948,
+      650
+    ]
+  },
+  {
+    "number": 28,
+    "file": "34_quan_ly_bao_cao.png",
+    "caption": "Báo cáo hiệu suất và xu hướng yêu cầu",
+    "route": "/manager/reports",
+    "crop": [
+      550,
+      150,
+      1110,
+      790
+    ]
+  },
+  {
+    "number": 29,
+    "file": "35_quan_ly_sla_csat.png",
+    "caption": "Phân tích SLA và mức độ hài lòng khách hàng",
+    "route": "/manager/reports",
+    "crop": [
+      550,
+      330,
+      1105,
+      657
+    ]
+  },
+  {
+    "number": 30,
+    "file": "36_quan_ly_hieu_qua_nhom.png",
+    "caption": "Hiệu quả nhóm và các điểm cần chú ý",
+    "route": "/manager/reports",
+    "crop": [
+      550,
+      190,
+      1105,
+      508
+    ]
+  },
+  {
+    "number": 31,
+    "file": "37_quan_ly_lich_su_hoat_dong.png",
+    "caption": "Lịch sử hoạt động hỗ trợ có phân trang",
+    "route": "/manager/reports",
+    "crop": [
+      550,
+      345,
+      1105,
+      795
+    ]
+  }
+]

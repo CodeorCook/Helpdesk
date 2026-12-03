@@ -1,11 +1,13 @@
+import { UnreadMessagesProvider, InternalUnreadBadge } from '../chat/UnreadMessages';
 import { ThemeSwitcher } from '../theme';
 import { useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { Brand, Button, PageContainer } from '../components';
 import { useAuth } from '../auth';
+import { AccountIdentity } from '../passwords';
 
 export function StaffLayout() {
-  const { user, logout } = useAuth();
+  const { logout } = useAuth();
   const navigate = useNavigate();
   const [error, setError] = useState('');
 
@@ -17,13 +19,10 @@ export function StaffLayout() {
   ];
 
   return (
-    <div className="dashboard customer-dashboard staff-dashboard">
+    <UnreadMessagesProvider role="staff"><div className="dashboard customer-dashboard staff-dashboard">
       <aside className="sidebar">
         <Brand dashboard />
-        <div className="identity">
-          <span className="avatar">{user?.name.slice(0, 1)}</span>
-          <div><strong>{user?.name}</strong><small>Nhân viên hỗ trợ</small></div>
-        </div>
+        <AccountIdentity/>
         <div className="sidebar-menu">
           <nav className="customer-nav" aria-label="Không gian Nhân viên hỗ trợ">
             {links.map(([path, label]) => (
@@ -33,11 +32,10 @@ export function StaffLayout() {
                 to={`/staff${path ? `/${path}` : ''}`}
                 className={({ isActive }) => isActive ? 'sidebar-active' : 'sidebar-link'}
               >
-                {label}
+                {label}{path==='mine'&&<InternalUnreadBadge compact/>}
               </NavLink>
             ))}
           </nav>
-          <p>Mở yêu cầu đang chờ, kiểm tra nội dung và chọn mức ưu tiên để lập phiếu hỗ trợ.</p>
         </div>
         <div className="sidebar-footer">
           <ThemeSwitcher />
@@ -51,6 +49,6 @@ export function StaffLayout() {
         <div className="dashboard-top"><span>Không gian hỗ trợ nội thất</span><span className="badge">Nhân viên hỗ trợ</span></div>
         <PageContainer><Outlet /></PageContainer>
       </main>
-    </div>
+    </div></UnreadMessagesProvider>
   );
 }

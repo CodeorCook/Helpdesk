@@ -1,3 +1,4 @@
+import { TicketSLA } from '../TicketSLA';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowRightLeft, ChevronRight, RefreshCw } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
@@ -74,7 +75,6 @@ export function AssignmentDialog({ ticket, close, saved }: { ticket: ManagerDeta
       <dt>Nhóm hiện tại</dt><dd>{ticket.group_name || 'Chưa xác định'}</dd>
       <dt>Người phụ trách</dt><dd>{ticket.assigned_to || 'Chưa phân công'}</dd>
     </dl>
-    {pending && <section className="notice"><strong>Cần điều phối · {pending.requester}</strong><p className="preserve-text">{pending.reason}</p><small>{formatDate(pending.created_at)}</small></section>}
     {pending && <label className="field">Xử lý yêu cầu điều phối<select disabled={busy} value={rejecting?'reject':'assign'} onChange={e=>{setRejecting(e.target.value==='reject');setError('');}}><option value="assign">Phân công lại</option><option value="reject">Từ chối điều phối, giữ người phụ trách</option></select></label>}
     <form className="manager-form" onSubmit={assign}>
       <fieldset disabled={rejecting || busy || !['MOI','DANG_XU_LY','TAM_DUNG'].includes(ticket.status)} className="manager-assignment-fields">
@@ -157,13 +157,7 @@ function TicketDetail({ id }: { id: string }) {
               ['Loại hỗ trợ', data.type_name || 'Chưa phân loại'], ['Ưu tiên', data.priority]].map(([label, value]) =>
               <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
           </dl></section>
-          <section className="panel"><h2>SLA của phiếu</h2><span className="badge">{data.sla_state}</span>
-            <p>{data.sla_name || 'Chưa cấu hình SLA'}</p><dl className="detail-meta">
-              {[['Hạn phản hồi', data.response_due], ['Hạn xử lý', data.resolution_due],
-                ['Phản hồi đầu', data.first_response_at], ['Giải quyết lúc', data.resolved_at]].map(([label, value]) =>
-                <div key={label}><dt>{label}</dt><dd>{value ? formatDate(value) : 'Chưa có'}</dd></div>)}
-            </dl>
-          </section>
+          <TicketSLA ticket={data}/>
           <section className="panel"><h2>Lịch sử phân công</h2>
             {data.assignments.length ? <ol className="timeline">{data.assignments.map(item => <li key={item.id}>
               <strong>{item.employee}</strong><small>{formatDate(item.started_at)}</small>

@@ -424,6 +424,19 @@ body:has(.manager-dialog[open]) {overflow:hidden}
 }
 .manager-account-summary dt {color:var(--muted)}
 .manager-account-summary dd {margin:0}
+.manager-employee-combobox{min-width:0}
+.manager-employee-combobox>.field{margin-bottom:8px}
+.manager-employee-combobox>input{width:100%;min-height:44px;padding:11px 12px;font:inherit;font-size:14px;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:8px}
+.manager-employee-combobox>small{display:block;margin-top:8px;line-height:1.6;overflow-wrap:anywhere}
+/* Keep suggestions in the child dialog's flow so its scroll area cannot clip them. */
+.manager-employee-suggestions{margin-top:6px;max-height:min(260px,40dvh);overflow:auto;overscroll-behavior:contain;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.manager-employee-suggestions ul{list-style:none;padding:4px;margin:0}
+.manager-employee-suggestions li{display:grid;gap:4px;padding:10px;border-radius:6px;overflow-wrap:anywhere;font-size:13px;cursor:pointer}
+.manager-employee-suggestions li[aria-selected=true]{background:var(--pale)}
+.manager-employee-suggestions li[aria-disabled=true]{cursor:not-allowed;background:var(--canvas);color:var(--muted)}
+.manager-employee-suggestions li span,.manager-employee-suggestions li small{font-size:12px;color:var(--muted);line-height:1.5}
+.manager-employee-suggestions p{font-size:13px;margin:0;padding:10px}
+.manager-employee-change{background:none;border:0;padding:6px 0;font:inherit;font-size:12px;cursor:pointer}
 .manager-pagination {
   display:grid;
   grid-template-columns:1fr minmax(0,auto) 1fr;

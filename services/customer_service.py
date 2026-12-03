@@ -39,9 +39,10 @@ def customer_cursor(user_id,lock_user=False,coordinate=False):
 
 TICKET_VIEW = """SELECT p.phieu_ma::text AS id,p.tieu_de AS title,p.mo_ta AS description,
     p.sla_ma::text AS sla_id,s.ten AS sla_name,p.han_phan_hoi AS response_due,p.han_xu_ly AS resolution_due,
+    p.ngay_phan_hoi_dau AS first_response_at,
     COALESCE(to_jsonb(p)->'yeu_cau_goc'->>'_sla_phase',CASE WHEN t.ma='MOI' THEN 'legacy' ELSE 'official' END) AS sla_phase,
     p.ht_ma::text AS type_id,l.ten AS type_name,t.ma AS status,
-    CASE WHEN to_jsonb(p)->>'ket_thuc_loai'='TU_CHOI_YEU_CAU' THEN 'Đã đóng – Không tiếp nhận' ELSE t.ten END AS status_label,
+    CASE WHEN to_jsonb(p)->>'ket_thuc_loai'='TU_CHOI_YEU_CAU' THEN 'Đã đóng – Nhân viên từ chối' ELSE t.ten END AS status_label,
     to_jsonb(p)->>'ket_thuc_loai' AS termination_kind,u.ten AS priority,
     p.ngay_tao AS created_at,p.ngay_cap_nhat AS updated_at,p.ngay_dong AS closed_at,n.ho_ten AS assigned_to,
     (t.ma='MOI' AND p.nhan_vien_phu_trach_ma IS NULL AND NOT EXISTS(
@@ -65,6 +66,9 @@ def ticket_row(cur, user_id, ticket_id):
     row = cur.fetchone()
     if row is None:
         raise HTTPException(404, "Không tìm thấy phiếu hỗ trợ.")
+    # Reuse exactly the staff SLA display rules; never recalculate saved deadlines.
+    from services.staff_service import sla
+    row['sla_state'] = sla(row)
     return row
 
 
@@ -179,7 +183,7 @@ def detail(user_id, ticket_id):
 
 
 def locked_ticket(cur, user_id, ticket_id):
-    execute(cur, """SELECT p.phieu_ma,p.tt_ma,p.ht_ma,t.ma FROM {phieu_ho_tro} p JOIN {trang_thai} t USING(tt_ma)
+    execute(cur, """SELECT p.phieu_ma,p.tt_ma,p.ht_ma,t.ma,to_jsonb(p)->>'ket_thuc_loai' AS termination_kind FROM {phieu_ho_tro} p JOIN {trang_thai} t USING(tt_ma)
         WHERE p.phieu_ma=%s AND p.khach_hang_ma=%s FOR UPDATE OF p""", (ticket_id,user_id))
     row = cur.fetchone()
     if row is None:
@@ -285,26 +289,19 @@ def download_attachment(user_id, ticket_id, attachment_id):
 
 def close_ticket(user_id, ticket_id, body):
     with customer_cursor(user_id) as cur:
-        ticket = locked_ticket(cur,user_id,ticket_id)
-        if ticket["ma"] != "DA_GIAI_QUYET":
-            raise HTTPException(409, "Chỉ được xác nhận đóng phiếu đã giải quyết.")
-        execute(cur, "SELECT tt_ma FROM {trang_thai} WHERE ma=%s", ("DA_DONG",))
-        target = cur.fetchone()
-        if target is None:
-            raise ConfigurationError("Thiếu trạng thái DA_DONG trong danh mục.")
-        execute(cur, "UPDATE {phieu_ho_tro} SET tt_ma=%s,ngay_dong=now(),ly_do_dong=%s WHERE phieu_ma=%s",
-                (target["tt_ma"],body.reason,ticket_id))
-        add_history(cur,ticket_id,ticket["tt_ma"],target["tt_ma"],user_id)
-        return ticket_row(cur,user_id,ticket_id)
+        ticket_row(cur,user_id,ticket_id)
+        raise HTTPException(409, 'Khách hàng không cần xác nhận đóng phiếu. Nhân viên hỗ trợ sẽ hoàn tất phiếu.')
 
 
 def rate_ticket(user_id, ticket_id, body):
     try:
         with customer_cursor(user_id) as cur:
             locked_ticket(cur,user_id,ticket_id)
+            if body.complete:
+                raise HTTPException(409, 'Đánh giá không được đóng phiếu. Vui lòng đánh giá sau khi Nhân viên hoàn tất.')
             execute(cur, REVIEW_BASE + " SELECT id FROM eligible WHERE id=%s", (user_id, str(ticket_id)))
             if cur.fetchone() is None:
-                raise HTTPException(409, "Bạn chỉ có thể đánh giá sau khi đã xác nhận đóng phiếu.")
+                raise HTTPException(409, "Chỉ có thể đánh giá phiếu đã hoàn tất hỗ trợ và đóng bình thường.")
             execute(cur,"""INSERT INTO {danh_gia} (phieu_ma,khach_hang_ma,so_sao,nhan_xet) VALUES (%s,%s,%s,%s)
                 RETURNING so_sao AS stars,nhan_xet AS comment,ngay_tao AS created_at""", (ticket_id,user_id,body.stars,body.comment))
             return cur.fetchone()
@@ -312,7 +309,7 @@ def rate_ticket(user_id, ticket_id, body):
         raise HTTPException(409, "Phiếu này đã được đánh giá. Không thể gửi đánh giá lần hai.") from exc
 
 
-# A customer close must follow resolution; rejected/cancelled requests are not reviews.
+# A normal close follows resolution, by the customer (legacy) or assigned employee.
 # Reuse this predicate for both the list and the existing rating mutation.
 REVIEW_BASE = """WITH eligible AS (
  SELECT p.phieu_ma::text AS id,p.tieu_de AS title,l.ten AS type_name,
@@ -335,7 +332,10 @@ REVIEW_BASE = """WITH eligible AS (
    ORDER BY a.bat_dau DESC,a.pc_ma DESC LIMIT 1) agent ON true
  LEFT JOIN {nguoi_dung} current_agent ON current_agent.nd_ma=p.nhan_vien_phu_trach_ma
  WHERE p.khach_hang_ma=%s AND t.ma='DA_DONG' AND previous.ma='DA_GIAI_QUYET'
- AND closed.nguoi_thay_doi_ma=p.khach_hang_ma
+ AND (closed.nguoi_thay_doi_ma=p.khach_hang_ma OR EXISTS (
+   SELECT 1 FROM {lich_su_phan_cong} a WHERE a.phieu_ma=p.phieu_ma
+   AND a.nhan_vien_ma=closed.nguoi_thay_doi_ma AND a.bat_dau<=closed.thoi_diem
+   AND (a.ket_thuc IS NULL OR a.ket_thuc>=closed.thoi_diem)))
  AND COALESCE(to_jsonb(p)->>'ket_thuc_loai','') NOT IN ('TU_CHOI_YEU_CAU','KHACH_HANG_HUY')
 ) """
 
@@ -344,7 +344,7 @@ def list_reviews(user_id, search='', review_status=None, stars=None, page=1, pag
     with customer_cursor(user_id) as cur:
         # One SQL statement gives counts and rows the same PostgreSQL snapshot.
         execute(cur, REVIEW_BASE + """, filtered AS (
-          SELECT * FROM eligible WHERE (%s='' OR title ILIKE %s OR ('#HT-'||id) ILIKE %s OR id=%s)
+          SELECT * FROM eligible WHERE (%s='' OR title ILIKE %s)
           AND (%s::text IS NULL OR (%s='reviewed')=(stars IS NOT NULL))
           AND (%s::int IS NULL OR stars=%s)
         ), paged AS (SELECT * FROM filtered ORDER BY (stars IS NOT NULL),
@@ -355,7 +355,7 @@ def list_reviews(user_id, search='', review_status=None, stars=None, page=1, pag
           (SELECT count(*) FROM eligible WHERE stars IS NOT NULL) AS reviewed,
           COALESCE((SELECT jsonb_agg(to_jsonb(paged) ORDER BY (stars IS NOT NULL),
              CASE WHEN stars IS NULL THEN completed_at ELSE rated_at END DESC,id::bigint DESC) FROM paged),'[]'::jsonb) AS items
-        """, (user_id,search,f'%{search}%',f'%{search}%',search,review_status,review_status,stars,stars,page_size,(page-1)*page_size))
+        """, (user_id,search,f'%{search}%',review_status,review_status,stars,stars,page_size,(page-1)*page_size))
         return dict(cur.fetchone(),page=page,page_size=page_size)
 
 

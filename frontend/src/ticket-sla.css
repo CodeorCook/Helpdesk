@@ -1,0 +1,10 @@
+.ticket-sla .ticket-sla-state{display:inline-flex;border:1px solid var(--border);border-radius:20px;padding:4px 9px;margin-bottom:14px;font-size:12px;line-height:1.4;background:var(--canvas);color:var(--muted)}
+.ticket-sla .ticket-sla-overdue{background:var(--danger-bg);color:var(--danger-ink);border-color:var(--danger-border)}
+.ticket-sla .ticket-sla-soon{background:var(--warm);color:var(--warm-ink);border-color:var(--warm-border)}
+.ticket-sla .ticket-sla-on-time{background:var(--pale);color:var(--success-ink);border-color:var(--success-border)}
+.ticket-sla .detail-meta{margin:0;display:grid;gap:12px}
+.ticket-sla .detail-meta>div{margin:0;min-width:0}
+.ticket-sla .detail-meta dd{margin-bottom:0}
+.ticket-sla-name{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ticket-sla-name:focus{white-space:normal;overflow-wrap:anywhere;outline:2px solid var(--link);outline-offset:3px}
+@media(max-width:600px){.ticket-sla-name{white-space:normal;overflow-wrap:anywhere}}

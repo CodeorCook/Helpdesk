@@ -86,6 +86,8 @@ class Transfer(StrictInput):
 
 class StatusChange(StrictInput):
     status: Literal['DANG_XU_LY', 'TAM_DUNG', 'DA_GIAI_QUYET']
+    expected_updated_at: datetime | None = None
+    confirm_complete: bool = False
 
 
 class StaffMessage(MessageCreate):
@@ -95,6 +97,10 @@ class StaffMessage(MessageCreate):
 class Person(BaseModel):
     id: str
     name: str
+
+
+class CustomerOption(Person):
+    email: str
 
 
 class Receipt(BaseModel):
@@ -151,6 +157,7 @@ class Escalation(BaseModel):
 
 
 class StaffDetail(StaffTicket):
+    can_complete_legacy: bool = False
     escalation_available: bool = False
     escalations: list[Escalation] = Field(default_factory=list)
     request_snapshot: RequestSnapshot | None = None

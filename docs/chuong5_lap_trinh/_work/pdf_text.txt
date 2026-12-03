@@ -1,0 +1,220 @@
+PAGE 1
+Đề tài: Hệ thống quản lý hỗ trợ khách hàng (Helpdesk) 
+47 
+19 DANH_GIA(PHT_Ma) ⇒ PHIEU_HO_TRO(PHT_Ma) 
+20 NHOM_LOAI_HO_TRO(Nhom_Ma) ⇒ NHOM_HO_TRO(Nhom_Ma) 
+21 NHOM_LOAI_HO_TRO(LHT_Ma) ⇒ LOAI_HO_TRO(LHT_Ma) 
+ 
+CHƯƠNG 5:  LẬP TRÌNH VÀ KIỂM THỬ 
+4.1 Giao diện trang chủ: 
+ 
+Hình 4.0.1: Giao diện trang chủ 
+Giới thiệu tổng quan về nền tảng Msilestone, tính năng nổi bật và các nút điều 
+hướng Đăng nhập / Đăng ký. 
+
+PAGE 2
+Đề tài: Hệ thống quản lý hỗ trợ khách hàng (Helpdesk) 
+48 
+4.2 Giao diện Đăng nhập: 
+ 
+Hình 4.0.2: Giao diện Đăng nhập 
+ Cho phép người dùng chọn vai trò: Khách hàng, Freelancer, Trọng tài, Quản trị 
+viên trước khi tiến hành đăng nhập vào hệ thống. 
+4.3 Giao diện Đăng ký: 
+ 
+Hình 4.0.3: Giao diện Đăng ký 
+Cho phép người dùng mới lựa chọn vai trò tài khoản mong muốn : Khách hàng, 
+Freelancer hoặc Trọng tài viên để bắt đầu khởi tạo tài khoản. 
+
+PAGE 3
+Đề tài: Hệ thống quản lý hỗ trợ khách hàng (Helpdesk) 
+49 
+4.4 Giao diện tổng quan của Khách hàng: 
+ 
+Hình 4.0.4: Giao diện tổng quan của Khách hàng 
+ Giao diện Tổng quan thể hiện các thông số chung bao gồm số lượng dự án đang 
+thực hiện, đang tuyển dụng, đã hoàn thành và tổng ngân sách đã đầu tư. Ngoài ra, thanh 
+điều hướng phía trên tích hợp thông tin ví blockchain liên k ết cùng các tiện ích nhận 
+coin gas/USDT thử nghiệm, hỗ trợ người dùng dễ dàng thao tác trong môi trường thử 
+nghiệm Smart Contract. 
+ Màn hình danh sách “Dự án của tôi” hiển thị chi tiết các dự án đang vận hành 
+cùng với mốc thời gian hạn định, trạng thái hiện tại và giá trị hợp đồng tương ứng (tính 
+bằng USDT). Tính năng tạo dự án mới được tích hợp trực tiếp cho phép người dùng 
+khởi tạo công việc một cách nhanh chóng. 
+ Phần quản lý “Hợp đồng đang chạy” và “Tranh chấp của tôi” đóng vai trò quan 
+trọng trong việc theo dõi tiến độ và xử lý rủi ro. Mỗi hợp đồng đang thực thi đều được 
+liên kết trực tiếp với địa chỉ hợp đồng thông minh băm trên blockchain, đi kèm nút 
+tính năng gửi khiếu nại. Điều này đảm bảo tính minh bạch, hỗ trợ truy vết các điều 
+khoản đã thỏa thuận và giải quyết tranh chấp thông qua cơ chế ký quỹ mà không bên 
+nào có thể tự ý can thiệp hay sửa đổi dữ liệu. 
+ Nhờ đó, hệ thống không chỉ cung cấp khả năng quản lý dự án và dòng tiền tập 
+trung, mà còn đảm bảo tính minh bạch, an toàn và khả năng kiểm chứng dữ liệu on-
+chain, giúp khách hàng cùng các bên liên quan theo dõi toàn bộ tiến độ công việc một 
+cách vô cùng tin cậy. 
+
+PAGE 4
+Đề tài: Hệ thống quản lý hỗ trợ khách hàng (Helpdesk) 
+50 
+4.5 Giao diện Danh sách dự án của Khách hàng: 
+ 
+Hình 4.0.5: Giao diện Danh sách dự án của Khách hàng 
+Giao diện Dự án của tôi thể hiện danh sách toàn bộ các dự án do người dùng quản 
+lý, được phân loại trực quan theo trạng thái thực hiện như: Tất cả, Đang tuyển, Đang 
+thực hiện và Đã hoàn thành. Hệ thống tích hợp công cụ tìm kiếm theo tên dự án cùng 
+nút tính năng Tạo dự án, giúp khách hàng nhanh chóng tra cứu hoặc khởi tạo công việc 
+mới một cách thuận tiện.Nhờ đó, giao diện cung cấp khả năng quản lý danh sách các dự 
+án trực quan. 
+4.6 Giao diện Tạo dự án của Khách hàng: 
+Giao diện Tạo dự án mới được thiết kế dưới dạng quy trình từng bước trực quan 
+gồm 3 giai đoạn: Tổng quan, Yêu cầu & nghiệm thu, Ngân sách & tài liệu. Việc phân 
+chia này giúp chuẩn hóa toàn bộ dữ liệu đầu vào của dự án, đảm bảo các điều khoản 
+minh bạch trước khi đưa lên hợp đồng thông minh. 
+Giai đoạn Tổng quan - Khai báo thông tin cơ bản: 
+Giao diện cung cấp biểu mẫu nhập liệu để người dùng thiết lập Tên dự án, Mô tả 
+công việc chi tiết, lựa chọn Phạm vi dự án và các Kỹ năng yêu cầu. Bước này giúp định 
+hình rõ ràng bài toán cần giải quyết để Freelancer dễ dàng đánh giá mức độ phù hợp. 
+
+PAGE 5
+Đề tài: Hệ thống quản lý hỗ trợ khách hàng (Helpdesk) 
+51 
+ 
+Hình 4.0.6: Giao diện Tạo dự án của Khách hàng(1) 
+Giai đoạn Yêu cầu & nghiệm thu : 
+Khách hàng quy định cụ thể Sản phẩm bàn giao vd: mã nguồn, tài liệu triển khai, 
+bản thiết kế, bộ kiểm thử,... Cùng các Tiêu chí nghiệm thu chi tiết. Các điều kiện này 
+đóng vai trò làm căn cứ để hệ thống và Trọng tài đối chiếu, giải ngân tiền ký quỹ sau 
+khi Freelancer hoàn thành công việc. 
+
+PAGE 6
+Đề tài: Hệ thống quản lý hỗ trợ khách hàng (Helpdesk) 
+52 
+ 
+Hình 4.0.7: Giao diện Tạo dự án của Khách hàng(2) 
+Giai đoạn Ngân sách & tài liệu: 
+Dự án của khách hàng có Hình thức thanh toán theo mốc tiến độ , nhập Mức giá 
+/ Ngân sách dự án tính bằng USDT, thiết lập Hạn hoàn thành dự án, Thời gian nhận ứng 
+tuyển và Số Freelancer cần tuyển. Ngoài ra, giao diện hỗ trợ tải lên Tài liệu yêu cầu dự 
+án. 
+ 
+Hình 4.0.8: Giao diện Tạo dự án của Khách hàng(3) 
+
+PAGE 7
+Đề tài: Hệ thống quản lý hỗ trợ khách hàng (Helpdesk) 
+53 
+4.7 Giao diện Lịch sử Giao dịch của Khách hàng: 
+ 
+Hình 4.0.9: Giao diện Lịch sử Giao dịch của Khách hàng 
+Giao diện Giao dịch đóng vai trò là s ổ cái minh bạch của hệ thống, cho phép 
+người dùng tra cứu toàn bộ các sự kiện giao dịch đã được xác nhận on-chain bao gồm: 
+nạp tiền ký quỹ, bàn giao công việc, giải ngân, hoàn tiền và xử lý tranh chấp. Trang được 
+tích hợp bộ lọc theo loại giao dịch cùng thanh tìm kiếm linh hoạt theo mã Hash, Block 
+number hoặc mã mốc tiến độ, giúp việc kiểm tra và đối soát dữ liệu diễn ra nhanh chóng. 
+4.8 Giao diện Hồ sơ của Khách hàng: 
+ 
+Hình 4.0.10: Giao diện Hồ sơ của Khách hàng 
+
+PAGE 8
+Đề tài: Hệ thống quản lý hỗ trợ khách hàng (Helpdesk) 
+54 
+Giao diện Hồ sơ của tôi cung cấp không gian quản lý thông tin cá nhân và định 
+danh người dùng trong hệ thống. Trang giúp lưu trữ các thông tin liên hệ cần thiết để 
+Freelancer và hệ thống dễ dàng tương tác, trao đổi công việc với Khách hàng trong suốt 
+quá trình thực hiện dự án. 
+4.9 Giao diện Tổng quan của Freelancer: 
+ 
+Hình 4.0.11: Giao diện Tổng quan của Freelancer 
+Giao diện Tổng quan đóng vai trò là trung tâm điều khiển công việc dành riêng 
+cho vai trò Freelancer. Màn hình tổng hợp toàn bộ thông tin quan trọng về tiến trình ứng 
+tuyển, các hợp đồng đang thực hiện và giá trị thu nhập, giúp Freelancer theo dõi và quản 
+lý hoạt động làm việc một cách trực quan, khoa học. 
+
+PAGE 9
+Đề tài: Hệ thống quản lý hỗ trợ khách hàng (Helpdesk) 
+55 
+4.10 Giao diện tìm việc Freelancer: 
+ 
+Hình 4.0.12: Giao diện tìm việc Freelancer 
+ Giao diện Tìm việc đóng vai trò là thị trường cơ hội việc làm, nơi mà Freelancer 
+có thể dễ dàng tra cứu, đánh giá yêu cầu, ngân sách, thời hạn của các dự án và tiến hành 
+gửi đề xuất ứng tuyển tới khách hàng. 
+4.11 Giao diện Công việc của Freelancer: 
+ 
+Hình 4.0.13: Giao diện Công việc của Freelancer 
+
+PAGE 10
+Đề tài: Hệ thống quản lý hỗ trợ khách hàng (Helpdesk) 
+56 
+Giao diện Công việc của tôi đóng vai trò là phân h ệ theo dõi và nộp sản phẩm 
+bàn giao, cho phép Freelancer trực tiếp quản lý tiến độ thực thi các mốc nhiệm vụ, cập 
+nhật mã định danh CID hay Content Identifier - IPFS làm minh chứng và chờ Khách 
+hàng nghiệm thu để giải ngân tiền ký quỹ theo từng giai đoạn. 
+4.12 Giao diện Hợp đồng của Freelancer: 
+ 
+Hình 4.0.14: Giao diện Hợp đồng của Freelancer 
+Giao diện Hợp đồng của tôi đóng vai trò là nơi qu ản lý toàn bộ các thỏa thuận 
+pháp lý Web3 đã được xác lập giữa Khách hàng và Freelancer. Trang ghi nhận và hiển 
+thị tập trung các hợp đồng mà người dùng tham gia kể cả các hợp đồng đang thực thi 
+hay chưa có mốc công việc cụ thể, đảm bảo mọi căn cứ cam kết tài chính đều minh bạch 
+và dễ dàng truy xuất. 
+
+PAGE 11
+Đề tài: Hệ thống quản lý hỗ trợ khách hàng (Helpdesk) 
+57 
+4.13 Giao diện Hồ sơ của freelancer: 
+ 
+Hình 4.0.15: Giao diện Hồ sơ của freelancer 
+Giao diện Hồ sơ của tôi cung cấp không gian quản lý thông tin năng lực cá nhân 
+và thông tin liên hệ dành riêng cho vai trò Freelancer. Trang giúp h ệ thống và Khách 
+hàng đánh giá chính xác trình độ chuyên môn, kinh nghiệm làm việc cũng như thiết lập 
+kênh liên lạc trực tiếp trước khi quyết định giao kết hợp đồng. 
+
+PAGE 12
+Đề tài: Hệ thống quản lý hỗ trợ khách hàng (Helpdesk) 
+58 
+4.14 Giao diện chức năng Phân công tranh chấp Quản trị viên: 
+ 
+Hình 4.0.16: Giao diện chức năng Phân công tranh chấp Quản trị viên 
+Giao diện quản trị đóng vai trò là trung tâm giám sát toàn h ệ thống dành riêng 
+cho vai trò Quản trị viên . Màn hình cung cấp công cụ theo dõi dữ liệu vận hành thực tế, 
+quản lý trạng thái Smart Contract, điều phối danh tính người dùng và đặc biệt là phân 
+công xử lý các tình huống khiếu nại, tranh chấp phát sinh giữa Khách hàng và Freelancer. 
+
+PAGE 13
+Đề tài: Hệ thống quản lý hỗ trợ khách hàng (Helpdesk) 
+59 
+4.15 Giao diện chức năng Quản lý người dùng của Quản trị viên: 
+ 
+Hình 4.0.17: Giao diện chức năng Quản lý người dùng của Quản trị viên 
+Giao diện Quản lý người dùng đóng vai trò là phân h ệ quản trị trung tâm, cho 
+phép Quản trị viên giám sát toàn bộ danh sách tài khoản, kiểm soát trạng thái hoạt động, 
+xác minh danh tính và điều phối phân quyền các vai trò trên hệ thống bao gồm việc ghi 
+nhận quyền Trọng tài lên blockchain. 
+
+PAGE 14
+Đề tài: Hệ thống quản lý hỗ trợ khách hàng (Helpdesk) 
+60 
+4.16 Giao diện tổng quan của Trọng tài viên: 
+ 
+Hình 4.0.18: Giao diện tổng quan của Trọng tài viên 
+Giao diện Tổng quan đóng vai trò là b ảng điều khiển dành riêng cho Trọng tài 
+viên, nơi tiếp nhận, xem xét các bằng chứng on-chain và đưa ra phán quyết công bằng 
+đối với các khiếu nại phát sinh giữa Khách hàng và Freelancer. 
+4.17 Giao diện tranh chấp của Trọng tài viên: 
+ 
+Hình 4.0.19: Giao diện tranh chấp của Trọng tài viên 
+Giao diện Trọng tài & Tranh chấp đóng vai trò là không gian làm vi ệc chuyên 
+biệt cho Trọng tài viên trong việc thẩm định, xử lý các hồ sơ khiếu nại phát sinh từ mốc 
+
+PAGE 15
+Đề tài: Hệ thống quản lý hỗ trợ khách hàng (Helpdesk) 
+61 
+tiến độ dự án. Giao diện này cho phép Trọng tài viên kiểm tra nguyên nhân khiếu nại, 
+minh chứng on-chain và đưa ra phán quyết thực thi: Giải ngân tiền cho Freelancer hoặc 
+Hoàn tiền lại cho Khách hàng. 
+4.18 Giao diện Hồ sơ của Trọng tài viên: 
+ 
+Hình 4.0.20: Giao diện Hồ sơ của Trọng tài viên 
+Giao diện Hồ sơ của tôi cung cấp không gian lưu trữ và cập nhật thông tin cá 
+nhân, năng lực chuyên môn cùng các thông tin liên hệ của Trọng tài viên. Màn hình giúp 
+hệ thống dễ dàng đánh giá trình độ chuyên môn để gợi ý, phân công các vụ tranh chấp 
+phù hợp, đồng thời đảm bảo kênh liên lạc thông suốt trong quá trình xử lý khiếu nại. 

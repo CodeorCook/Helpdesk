@@ -33,6 +33,7 @@ class TicketCancel(StrictInput):
 
 
 class TicketResponse(BaseModel):
+    sla_state: str | None = None
     sla_id: str | None = None
     sla_name: str | None = None
     response_due: datetime | None = None
@@ -153,6 +154,7 @@ class CloseRequest(StrictInput):
 class RatingCreate(StrictInput):
     stars: int = Field(ge=1, le=5, strict=True)
     comment: str | None = Field(default=None, max_length=2000)
+    complete: bool = False
 
 
 class ProfileResponse(BaseModel):

@@ -451,7 +451,7 @@ export function ManagerOverview() {
                   <span className="furni-dot" style={{ background: '#10b981', boxShadow: '0 0 0 3px rgba(16, 185, 129, 0.2)' }} />
                   <div>
                     <div className="furni-status-name">Đã hoàn tất</div>
-                    <div className="furni-status-desc">Đã giải quyết hoặc đã được khách xác nhận đóng</div>
+                    <div className="furni-status-desc">Đã hoàn tất hoặc phiếu cũ đã giải quyết</div>
                   </div>
                 </div>
                 <div className="furni-status-figures">

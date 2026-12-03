@@ -1,3 +1,4 @@
+import { TicketSLA } from '../TicketSLA';
 import {EscalationPanel,EscalationHistory,type Escalation} from './EscalationPanel';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
@@ -13,6 +14,7 @@ type Detail = StaffTicket & {
   escalations?:Escalation[];
   customer: { id: string; name: string };
   can_process: boolean;
+  can_complete_legacy?:boolean;
   routing_warning: string | null;
   request_snapshot?: {
     title: string; description: string; type_name: string | null; sla_name: string | null;
@@ -58,20 +60,22 @@ function TicketDetail({ id }: { id: string }) {
   useEffect(() => { void load(); return () => { loadVersion.current++; }; }, [load]);
 
   async function confirmStatus() {
-    if (!nextStatus || !data?.can_process || inFlight.current) return;
+    if (!nextStatus || !(data?.can_process || (data?.can_complete_legacy && nextStatus==='DA_GIAI_QUYET')) || inFlight.current) return;
     inFlight.current = true;
     setBusy(true);
     setStatusError('');
     setNotice('');
     try {
       const updated = await staffApi<StaffTicket>(`/tickets/${id}/status`, {
-        method: 'POST', body: JSON.stringify({ status: nextStatus }),
+        method: 'POST', body: JSON.stringify({ status: nextStatus, expected_updated_at:data.updated_at,
+          ...(nextStatus==='DA_GIAI_QUYET'?{confirm_complete:true}:{}) }),
       });
       setData(current => current && ({
-        ...current, ...updated, can_process: updated.status !== 'DA_GIAI_QUYET' && current.can_process,
+        ...current, ...updated, can_process: ['DANG_XU_LY','TAM_DUNG'].includes(updated.status) && current.can_process,
+        can_complete_legacy:false,
       }));
       setNextStatus('');
-      setNotice('Đã cập nhật trạng thái phiếu.');
+      setNotice(nextStatus==='DA_GIAI_QUYET'?'Đã giải quyết và đóng phiếu hỗ trợ.':'Đã cập nhật trạng thái phiếu.');
       await load();
     } catch (e) {
       setStatusError((e as Error).message);
@@ -84,7 +88,8 @@ function TicketDetail({ id }: { id: string }) {
 
   if (data?.status === 'MOI') return <Navigate to={`/staff/requests/${id}`} replace/>;
   const allowed: Transition[] = data?.can_process && data.status === 'DANG_XU_LY' ? ['TAM_DUNG', 'DA_GIAI_QUYET']
-    : data?.can_process && data.status === 'TAM_DUNG' ? ['DANG_XU_LY', 'DA_GIAI_QUYET'] : [];
+    : data?.can_process && data.status === 'TAM_DUNG' ? ['DANG_XU_LY', 'DA_GIAI_QUYET']
+    : data?.can_complete_legacy ? ['DA_GIAI_QUYET'] : [];
   const snapshot = data?.request_snapshot;
 
   return <>
@@ -122,7 +127,7 @@ function TicketDetail({ id }: { id: string }) {
               aria-label="Cập nhật trạng thái" value="" disabled={busy || !!nextStatus}
               onChange={event => { setStatusError(''); setNextStatus(event.target.value as Transition); }}>
               <option value="" disabled>Cập nhật trạng thái</option>
-              {allowed.map(status => <option key={status} value={status}>{transitions[status]}</option>)}
+              {allowed.map(status => <option key={status} value={status}>{data.can_complete_legacy&&status==='DA_GIAI_QUYET'?'Hoàn tất phiếu đã giải quyết':transitions[status]}</option>)}
             </select>}/>
         </div>
         <aside>
@@ -132,26 +137,22 @@ function TicketDetail({ id }: { id: string }) {
               ['Tạo lúc', formatDate(data.created_at)]].map(([label, value]) =>
               <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
           </dl></section>
-          <section className="panel"><h2>Theo dõi SLA</h2><small>{data.sla_phase === 'provisional' ? 'SLA tạm tính của yêu cầu chờ xét duyệt' : data.sla_phase === 'legacy' ? 'SLA đã lưu — dữ liệu cũ chưa xác định giai đoạn' : 'SLA chính thức đã gắn khi xét duyệt'}</small>
-            <span className="badge">{data.sla_state}</span>
-            {data.sla_name && <><p>{data.sla_name}</p><dl className="detail-meta">
-              {[['Hạn phản hồi', data.response_due], ['Hạn xử lý', data.resolution_due]].map(([label, value]) =>
-                <div key={label}><dt>{label}</dt><dd>{value ? formatDate(value) : 'Chưa có'}</dd></div>)}
-            </dl></>}
-          </section>
+          <TicketSLA ticket={data}/>
           <EscalationPanel ticket={data} items={data.escalations??[]} configured={Boolean(data.escalation_available)} canProcess={data.can_process} reload={load}/>
         </aside>
       </div>
     </>}
-    {nextStatus && <RequestDialog title="Xác nhận cập nhật trạng thái" busy={busy}
+    {nextStatus && <RequestDialog title={nextStatus==='DA_GIAI_QUYET'?'Xác nhận hoàn tất phiếu hỗ trợ':'Xác nhận cập nhật trạng thái'} busy={busy}
       close={() => { if (!inFlight.current) setNextStatus(''); }}>
       <p>Phiếu <strong>#HT-{id}</strong></p>
-      <p><strong>{data?.status_label ?? 'Không xác định'}</strong> → <strong>{transitions[nextStatus]}</strong></p>
+      {nextStatus==='DA_GIAI_QUYET'&&<><p>Bạn xác nhận yêu cầu này đã được giải quyết và hoàn tất? Sau khi xác nhận, phiếu hỗ trợ sẽ được đóng và Khách hàng có thể đánh giá chất lượng dịch vụ.</p>
+        <p><strong>{data?.title}</strong></p><p>Khách hàng: {data?.customer.name}</p></>}
+      <p><strong>{data?.status_label ?? 'Không xác định'}</strong> → <strong>{nextStatus==='DA_GIAI_QUYET'?'Đã đóng':transitions[nextStatus]}</strong></p>
       {statusError && <p role="alert" className="error-box">{statusError}</p>}
       <div className="actions">
         <Button className="secondary" disabled={busy} onClick={() => setNextStatus('')}>Hủy</Button>
         <Button disabled={busy || !allowed.includes(nextStatus)} onClick={() => void confirmStatus()}>
-          {busy ? 'Đang cập nhật…' : 'Xác nhận'}
+          {busy ? 'Đang cập nhật…' : nextStatus==='DA_GIAI_QUYET'?'Xác nhận giải quyết và đóng phiếu':'Xác nhận'}
         </Button>
       </div>
     </RequestDialog>}

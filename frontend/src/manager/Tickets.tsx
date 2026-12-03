@@ -1,3 +1,4 @@
+import { InternalUnreadBadge } from '../chat/UnreadMessages';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { StaffPage } from '../staff/api';
@@ -66,7 +67,7 @@ export function ManagerTickets() {
               <Link className="text-link" to={path} aria-label={`#HT-${ticket.id} · ${ticket.title}`}
                 onKeyDown={event => { if (event.key === ' ') { event.preventDefault(); navigate(path); } }}>#HT-{ticket.id}</Link>
             </td>
-            <td data-label="Tiêu đề phiếu"><span className="manager-monitor-title" title={ticket.title}>{ticket.title}</span></td>
+            <td data-label="Tiêu đề phiếu"><span className="manager-monitor-title" title={ticket.title}>{ticket.title}</span><InternalUnreadBadge ticketId={ticket.id}/></td>
             <td data-label="Nhóm / Loại hỗ trợ">{ticket.group_name || 'Chưa xác định nhóm'}<small>{ticket.type_name || 'Chưa phân loại'}</small></td>
             <td data-label="Trạng thái phiếu">
               <span className={`staff-status-badge staff-status-${ticket.status.toLowerCase()}`}>{ticket.status_label}</span>

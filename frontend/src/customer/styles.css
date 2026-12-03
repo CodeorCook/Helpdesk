@@ -164,3 +164,5 @@ body:has(.customer-profile-dialog[open]) {overflow:hidden}
   .customer-review-table tbody tr.unreviewed {border-left:3px solid #0D9DA4}
   .customer-review-table tbody tr.unreviewed td:first-child {box-shadow:none}
 }
+.customer-completion-rating{border:0;padding:0;margin:0;min-width:0}
+.customer-completion-success{display:flex;align-items:flex-start;gap:8px}

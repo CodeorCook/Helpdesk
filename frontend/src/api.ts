@@ -6,7 +6,7 @@ let csrfToken: string | null = null;
 export async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
   const headers = new Headers(options.headers);
   if (options.body && !(options.body instanceof FormData)) headers.set('Content-Type', 'application/json');
-  if (options.method && !['GET','HEAD'].includes(options.method.toUpperCase()) && !['/auth/login','/auth/register'].includes(path)) {
+  if (options.method && !['GET','HEAD'].includes(options.method.toUpperCase()) && !['/auth/login','/auth/register','/auth/forgot-password','/auth/reset-password'].includes(path)) {
     csrfToken = (await api<{csrf_token:string}>('/auth/csrf')).csrf_token;
   }
   if (csrfToken) headers.set('X-CSRF-Token', csrfToken);
@@ -26,3 +26,4 @@ export async function signIn(email: string, password: string) {
 export async function signOut() {
   await api<void>('/auth/logout', {method: 'POST'}); csrfToken = null;
 }
+export function clearSessionState() { csrfToken = null; }
